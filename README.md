@@ -13,7 +13,12 @@ divisualisasikan pada **dashboard Metabase** bergaya dark navy & aksen emas.
 - Filter interaktif: Tahun, Tipe cuaca, State, Severity.
 - Hosting: Docker di server (Metabase + worker streaming + Tailscale Funnel → HTTPS). Lihat [`server/`](server/README.md).
 
-## Arsitektur singkat
+## Arsitektur
+
+![Arsitektur sistem](UAS_Big_Data/docs/arsitektur_sistem.png)
+
+Bagian ELT (garis putus-putus) dikerjakan anggota tim lain dan belum ada di repo ini.
+Alur rinci:
 
 ```
 Kaggle US Weather Events 2016–2022 ──► prepare_sources.py ──► sumber CSV 2021–2022 + data sintetis (seed 42)
@@ -52,7 +57,11 @@ dan gambar [`flowchart_etl.png`](UAS_Big_Data/docs/flowchart_etl.png).
 │   │   ├── dw_schema.sql          # DDL star schema, view dw.v_weather_events, etl_load_log
 │   │   ├── analytics_queries.sql  # 10 query analitik dashboard
 │   │   └── manual_test_input.sql
+│   ├── data/sources/              # sumber 1 (CSV 32 MB) yang langsung dibaca pipeline
 │   ├── docs/
+│   │   ├── arsitektur_sistem.png  # sumber, data lake, ETL, ELT, warehouse, dashboard
+│   │   ├── ERD.md, erd_dw.png     # ERD star schema dan alasan desain
+│   │   ├── DATA_DICTIONARY.md     # arti setiap kolom di schema dw
 │   │   ├── FLOWCHART_ETL.md       # flowchart Mermaid + detail tiap tahap
 │   │   ├── flowchart_etl.png/.html
 │   │   └── Perbandingan_ETL_vs_ELT.docx
@@ -70,7 +79,15 @@ dan gambar [`flowchart_etl.png`](UAS_Big_Data/docs/flowchart_etl.png).
 
 ## Cara menjalankan
 
-### 1. Siapkan `.env`
+### 1. Unduh repo dan siapkan `.env`
+
+Yang dibutuhkan: Docker dan satu project Supabase (free tier cukup).
+
+```bash
+git clone https://github.com/FaizRohadi/Big_Data.git
+cd Big_Data
+```
+
 
 Salin `UAS_Big_Data/.env.example` menjadi `UAS_Big_Data/.env`, lalu isi kredensial Supabase
 (host/port/database/user/password, `sslmode=require`) dan `NWS_USER_AGENT`.
@@ -81,9 +98,6 @@ File `.env` **tidak** di-commit.
 ```bash
 cd UAS_Big_Data
 
-# Sekali saja: siapkan sumber data 1 (butuh data/WeatherEvents_full.csv dari Kaggle)
-docker compose run --rm prepare
-
 # Pipeline ETL lengkap: extract → transform → validate → load ke Supabase → analytics
 docker compose run --rm etl
 
@@ -91,9 +105,12 @@ docker compose run --rm etl
 docker compose up -d nws_stream
 ```
 
-Dataset mentah `data/WeatherEvents_full.csv` (Kaggle *US Weather Events 2016–2022*, ~1.048.575 baris)
-tidak disertakan di repo karena ukurannya > 100 MB. Unduh dari Kaggle lalu letakkan di
-`UAS_Big_Data/data/WeatherEvents_full.csv`.
+Data sumber sudah disertakan di `UAS_Big_Data/data/sources/`, jadi tidak perlu mengunduh dari Kaggle dan tidak
+perlu menjalankan service `prepare`. Asal, lisensi, dan perubahan datanya ada di
+[`UAS_Big_Data/data/README.md`](UAS_Big_Data/data/README.md).
+
+Pipeline ETL membuat schema `dw` sendiri. Setiap run mengosongkan lalu mengisi ulang schema itu, termasuk riwayat
+alert NWS.
 
 ### 3. Metabase lokal (opsional, dari root repo)
 
@@ -109,7 +126,7 @@ Daftar lengkap ada di [`.gitignore`](.gitignore):
 | Yang dikecualikan | Alasan |
 |---|---|
 | Semua `.env` | berisi password/kredensial Supabase & Metabase |
-| `UAS_Big_Data/data/`, `UAS_Big_Data/data_lake/` | dataset & data lake ~405 MB, dapat dihasilkan ulang |
+| `UAS_Big_Data/data_lake/`, `data/warehouse_etl/`, `WeatherEvents_full.csv` | besar dan dapat dihasilkan ulang; sumber yang dipakai pipeline tetap disertakan |
 | `Backup/`, `.mcp.json` | arsip tugas mingguan dan konfigurasi tool lokal, bukan bagian proyek UAS |
 | `UAS_Big_Data/BIG_DATA/` | repo git kosong (clone bersarang), bukan bagian proyek |
 | `big data` | file sesi tool lokal, bukan bagian proyek |

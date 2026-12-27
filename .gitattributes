@@ -1,0 +1,3 @@
+# Data sumber harus sama persis di semua sistem operasi
+*.csv -text
+*.sh text eol=lf

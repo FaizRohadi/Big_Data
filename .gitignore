@@ -12,7 +12,9 @@ secrets.toml
 # Data besar / hasil generate (melebihi batas file GitHub 100 MB)
 # =============================================================================
 # Dataset Kaggle asli & turunan, data warehouse CSV, data lake mentah
-UAS_Big_Data/data/
+UAS_Big_Data/data/*
+!UAS_Big_Data/data/README.md
+!UAS_Big_Data/data/sources/
 UAS_Big_Data/data_lake/
 Backup/**/data/
 Backup/**/data_lake/

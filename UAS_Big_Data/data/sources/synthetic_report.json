@@ -1,0 +1,15 @@
+{
+  "sumber_asli": "Kaggle US Weather Events 2016–2022 (WeatherEvents.csv)",
+  "baris_sumber_asli": 1048575,
+  "filter": "StartTime(UTC) tahun 2021–2022",
+  "baris_setelah_filter": 284793,
+  "seed": 42,
+  "exact_duplicates_ditambah": 5695,
+  "key_duplicates_ditambah": 1423,
+  "precipitation_dikosongkan": 2847,
+  "severity_dikosongkan": 1423,
+  "type_format_diubah": 2847,
+  "baris_file_sumber": 291911,
+  "kolom_file_sumber": 14,
+  "ukuran_file_mb": 32.36
+}
