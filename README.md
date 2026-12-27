@@ -34,7 +34,8 @@ NWS API alerts/active ───────────────────�
 ```
 
 Hasil batch: **284.793** event cuaca historis (2021-01-01 s.d. 2022-12-31) pada `dw.fact_weather_event`.
-Hasil streaming: alert NWS aktif pada `dw.fact_nws_alert` (terus bertambah tiap 5 menit).
+Hasil streaming: alert NWS live yang terkumpul pada `dw.fact_nws_alert` (status aktif di kolom `is_active`,
+diperbarui tiap 5 menit; ringkasan per state di `dw.dim_state`).
 Lihat diagram lengkap di [`UAS_Big_Data/docs/FLOWCHART_ETL.md`](UAS_Big_Data/docs/FLOWCHART_ETL.md)
 dan gambar [`flowchart_etl.png`](UAS_Big_Data/docs/flowchart_etl.png).
 
