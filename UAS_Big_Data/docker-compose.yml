@@ -1,0 +1,34 @@
+# Tugas Besar UAS – pipeline ETL & ELT cuaca ke Supabase PostgreSQL.
+# Isi .env dulu (lihat .env.example). Jalankan dari folder UAS_Big_Data:
+#   docker compose run --rm prepare      -> siapkan sumber data 1 (subset 2021–2022 + data sintetis), sekali saja
+#   docker compose run --rm etl          -> pipeline ETL lengkap (extract -> transform pandas -> load star schema)
+#   docker compose up -d nws_stream      -> streaming alert NWS tiap 5 menit ke dw.fact_nws_alert (latar belakang)
+name: uas-bigdata
+
+x-python: &python
+  build: .
+  env_file: .env
+  working_dir: /work
+  volumes:
+    - .:/work
+
+services:
+  prepare:
+    <<: *python
+    command: ["python", "src/prepare_sources.py"]
+
+  etl:
+    <<: *python
+    command: ["python", "src/etl_pipeline.py"]
+
+  nws_stream:                           # ingestion streaming NWS tiap 5 menit -> dw.fact_nws_alert (24/7)
+    <<: *python
+    command: ["python", "-u", "src/nws_stream.py"]
+    environment:
+      INTERVAL_SECONDS: "300"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

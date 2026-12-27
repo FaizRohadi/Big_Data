@@ -1,0 +1,59 @@
+# =============================================================================
+# Rahasia / kredensial — JANGAN pernah di-commit
+# =============================================================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets.toml
+**/secrets.toml
+
+# =============================================================================
+# Data besar / hasil generate (melebihi batas file GitHub 100 MB)
+# =============================================================================
+# Dataset Kaggle asli & turunan, data warehouse CSV, data lake mentah
+UAS_Big_Data/data/
+UAS_Big_Data/data_lake/
+Backup/**/data/
+Backup/**/data_lake/
+Backup/**/Dataset/
+
+# Format data besar lainnya
+*.parquet
+*.avro
+*.orc
+*.duckdb
+*.db
+
+# =============================================================================
+# Repo clone kosong di dalam proyek (nested git, bukan bagian yang di-commit)
+# =============================================================================
+UAS_Big_Data/BIG_DATA/
+
+# =============================================================================
+# Tooling / sesi lokal
+# =============================================================================
+/big data
+.claude/
+**/.claude/
+.vscode/
+.idea/
+
+# =============================================================================
+# Python / OS
+# =============================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =============================================================================
+# Bukan bagian proyek UAS
+# =============================================================================
+/Backup/
+/.mcp.json

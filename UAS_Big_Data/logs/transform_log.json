@@ -1,0 +1,275 @@
+{
+  "run_id": "20261213T083844Z",
+  "langkah": [
+    {
+      "langkah": "rename_snake_case",
+      "kolom": [
+        "event_id",
+        "type",
+        "severity",
+        "start_time_utc",
+        "end_time_utc",
+        "precipitation_in",
+        "time_zone",
+        "airport_code",
+        "location_lat",
+        "location_lng",
+        "city",
+        "county",
+        "state",
+        "zip_code"
+      ]
+    },
+    {
+      "langkah": "hapus_duplikat",
+      "baris_awal": 291911,
+      "duplikat_persis": 5695,
+      "duplikat_kunci": 1423,
+      "baris_akhir": 284793,
+      "aturan": "drop_duplicates() lalu event_id unik; simpan versi dengan format paling bersih"
+    },
+    {
+      "langkah": "standardisasi_teks",
+      "nilai_type": [
+        "Cold",
+        "Fog",
+        "Hail",
+        "Precipitation",
+        "Rain",
+        "Snow",
+        "Storm"
+      ],
+      "nilai_severity": [
+        "Heavy",
+        "Light",
+        "Moderate",
+        "Other",
+        "Severe",
+        "Unknown"
+      ]
+    },
+    {
+      "langkah": "konversi_tipe_waktu",
+      "format_waktu": "M/D/YY H:MM (UTC) -> datetime64[ns, UTC]",
+      "waktu_tidak_valid_dibuang": 0,
+      "end_lebih_awal_diperbaiki": 0
+    },
+    {
+      "langkah": "missing_value",
+      "sebelum": {
+        "precipitation_in": 2847,
+        "severity": 1423,
+        "city": 1576,
+        "zip_code": 2725
+      },
+      "strategi": {
+        "precipitation_in": "median per tipe (numerik, distribusi miring)",
+        "severity": "modus per tipe (kategorikal)",
+        "city": "isi dari county lalu 'Unknown'",
+        "zip_code": "'Unknown' (kategorikal, tidak bisa ditebak)"
+      },
+      "sesudah": {
+        "precipitation_in": 0,
+        "severity": 0,
+        "city": 0,
+        "zip_code": 0
+      }
+    },
+    {
+      "langkah": "outlier",
+      "durasi": {
+        "metode": "IQR",
+        "q1": 0.333,
+        "q3": 1.283,
+        "batas_bawah": 0.0,
+        "batas_atas": 2.708,
+        "jumlah_outlier": 30246,
+        "tindakan": "capping (winsorize)"
+      },
+      "presipitasi": {
+        "metode": "Z-score > 3 pada log1p(presipitasi)",
+        "batas_atas_in": 0.683,
+        "jumlah_outlier": 6079,
+        "tindakan": "capping"
+      }
+    },
+    {
+      "langkah": "normalisasi_encoding",
+      "normalisasi": "min-max [0,1]: duration_hours_capped, precipitation_capped",
+      "encoding": {
+        "severity": "ordinal (Unknown/Other=0, Light=1, Moderate=2, Heavy=3, Severe=4)",
+        "event_type": "label encoding -> event_type_key (dim_event_type)",
+        "state/lokasi": "surrogate key -> dim_state / dim_location"
+      }
+    },
+    {
+      "langkah": "transform_nws",
+      "baris_awal": 635,
+      "baris_akhir": 635,
+      "aturan": "kolom wajib terisi, alert_id unik, waktu ISO -> UTC, state dari kode zona UGC"
+    },
+    {
+      "langkah": "feature_engineering_join",
+      "fitur_baru": [
+        "duration_hours",
+        "start_time_local",
+        "start_hour_local",
+        "is_rush_hour",
+        "precip_rate_in_per_hour",
+        "events_same_location_month",
+        "hours_since_prev_event_location",
+        "state_nws_active_alerts (join sumber 2)",
+        "is_weekend & season (dim_date)",
+        "region (dim_state)"
+      ],
+      "join": "LEFT JOIN historis x agregat NWS per state",
+      "state_dengan_alert": 28
+    }
+  ],
+  "validasi_sebelum": [
+    {
+      "aturan": "EventId unik",
+      "kategori": "uniqueness",
+      "diharapkan": 0,
+      "aktual": 7118,
+      "status": "Gagal"
+    },
+    {
+      "aturan": "Severity/Precipitation tanpa nilai kosong",
+      "kategori": "null",
+      "diharapkan": 0,
+      "aktual": 4406,
+      "status": "Gagal"
+    },
+    {
+      "aturan": "nilai Type baku (7 kategori)",
+      "kategori": "distribusi",
+      "diharapkan": 7,
+      "aktual": 19,
+      "status": "Gagal"
+    },
+    {
+      "aturan": "waktu bertipe datetime",
+      "kategori": "datatype",
+      "diharapkan": "datetime",
+      "aktual": "object",
+      "status": "Gagal"
+    },
+    {
+      "aturan": "StartTime dapat di-parse",
+      "kategori": "range",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    }
+  ],
+  "validasi_sesudah": [
+    {
+      "aturan": "event_id unik di fact_weather_event",
+      "kategori": "uniqueness",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "natural key dimensi & alert_id unik",
+      "kategori": "uniqueness",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "kolom wajib fakta tanpa NULL",
+      "kategori": "null",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "dim_location tanpa NULL",
+      "kategori": "null",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "koordinat dalam rentang",
+      "kategori": "range",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "nilai normalisasi di [0, 1]",
+      "kategori": "range",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "durasi & presipitasi >= 0, jam 0–23",
+      "kategori": "range",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "tipe data kolom fakta sesuai skema",
+      "kategori": "datatype",
+      "diharapkan": "[]",
+      "aktual": "[]",
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "semua foreign key ada di dimensi",
+      "kategori": "referential integrity",
+      "diharapkan": 0,
+      "aktual": 0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "proporsi tipe cuaca bergeser < 0,5 poin %",
+      "kategori": "distribusi",
+      "diharapkan": "< 0.5",
+      "aktual": 0.0,
+      "status": "Berhasil"
+    },
+    {
+      "aturan": "porsi outlier yang di-cap < 15%",
+      "kategori": "distribusi",
+      "diharapkan": "< 15",
+      "aktual": 10.62,
+      "status": "Berhasil"
+    }
+  ],
+  "tabel": {
+    "dim_date": {
+      "baris": 2176,
+      "kolom": 11
+    },
+    "dim_state": {
+      "baris": 63,
+      "kolom": 8
+    },
+    "dim_location": {
+      "baris": 249,
+      "kolom": 9
+    },
+    "dim_event_type": {
+      "baris": 35,
+      "kolom": 4
+    },
+    "dim_severity": {
+      "baris": 7,
+      "kolom": 4
+    },
+    "fact_weather_event": {
+      "baris": 284793,
+      "kolom": 24
+    },
+    "fact_nws_alert": {
+      "baris": 635,
+      "kolom": 14
+    }
+  }
+}

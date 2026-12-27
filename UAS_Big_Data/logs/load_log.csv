@@ -1,0 +1,196 @@
+run_id,step,objek,baris,status,mulai,selesai,waktu_detik,pesan
+20261208T005551Z,load,dw.dim_date,2174,SUCCESS,2026-12-08T00:56:13+00:00,2026-12-08T00:56:13+00:00,0.376,
+20261208T005551Z,load,dw.dim_state,61,SUCCESS,2026-12-08T00:56:13+00:00,2026-12-08T00:56:14+00:00,0.177,
+20261208T005551Z,load,dw.dim_location,249,SUCCESS,2026-12-08T00:56:14+00:00,2026-12-08T00:56:14+00:00,0.184,
+20261208T005551Z,load,dw.dim_event_type,32,SUCCESS,2026-12-08T00:56:14+00:00,2026-12-08T00:56:14+00:00,0.175,
+20261208T005551Z,load,dw.dim_severity,7,SUCCESS,2026-12-08T00:56:14+00:00,2026-12-08T00:56:14+00:00,0.174,
+20261208T005551Z,load,dw.fact_weather_event,284793,SUCCESS,2026-12-08T00:56:14+00:00,2026-12-08T00:57:08+00:00,53.869,
+20261208T005551Z,load,dw.fact_nws_alert,586,SUCCESS,2026-12-08T00:57:08+00:00,2026-12-08T00:57:09+00:00,0.298,
+20261208T005551Z,verify,dw.dim_date,2174,SUCCESS,2026-12-08T00:57:09+00:00,2026-12-08T00:57:09+00:00,0.205,diharapkan 2174
+20261208T005551Z,verify,dw.dim_state,61,SUCCESS,2026-12-08T00:57:09+00:00,2026-12-08T00:57:09+00:00,0.089,diharapkan 61
+20261208T005551Z,verify,dw.dim_location,249,SUCCESS,2026-12-08T00:57:09+00:00,2026-12-08T00:57:10+00:00,0.091,diharapkan 249
+20261208T005551Z,verify,dw.dim_event_type,32,SUCCESS,2026-12-08T00:57:10+00:00,2026-12-08T00:57:10+00:00,0.09,diharapkan 32
+20261208T005551Z,verify,dw.dim_severity,7,SUCCESS,2026-12-08T00:57:10+00:00,2026-12-08T00:57:10+00:00,0.091,diharapkan 7
+20261208T005551Z,verify,dw.fact_weather_event,284793,SUCCESS,2026-12-08T00:57:10+00:00,2026-12-08T00:57:10+00:00,0.237,diharapkan 284793
+20261208T005551Z,verify,dw.fact_nws_alert,586,SUCCESS,2026-12-08T00:57:10+00:00,2026-12-08T00:57:10+00:00,0.088,diharapkan 586
+20261208T005551Z,query,q01_ringkasan_per_tipe,7,SUCCESS,2026-12-08T00:57:11+00:00,2026-12-08T00:57:12+00:00,0.342,
+20261208T005551Z,query,q02_tren_bulanan,158,SUCCESS,2026-12-08T00:57:12+00:00,2026-12-08T00:57:12+00:00,0.318,
+20261208T005551Z,query,q03_top_state_parah,10,SUCCESS,2026-12-08T00:57:12+00:00,2026-12-08T00:57:13+00:00,0.329,
+20261208T005551Z,query,q04_distribusi_jam_lokal,24,SUCCESS,2026-12-08T00:57:13+00:00,2026-12-08T00:57:13+00:00,0.174,
+20261208T005551Z,query,q05_hari_kerja_vs_akhir_pekan,2,SUCCESS,2026-12-08T00:57:13+00:00,2026-12-08T00:57:13+00:00,0.223,
+20261208T005551Z,query,q06_musim_x_tipe,28,SUCCESS,2026-12-08T00:57:13+00:00,2026-12-08T00:57:14+00:00,0.317,
+20261208T005551Z,query,q07_severity_per_region,24,SUCCESS,2026-12-08T00:57:14+00:00,2026-12-08T00:57:14+00:00,0.581,
+20261208T005551Z,query,q08_ringkasan_outlier_imputasi,1,SUCCESS,2026-12-08T00:57:14+00:00,2026-12-08T00:57:14+00:00,0.153,
+20261208T005551Z,query,q09_bandara_teraktif_dan_alert_nws,10,SUCCESS,2026-12-08T00:57:15+00:00,2026-12-08T00:57:15+00:00,0.409,
+20261208T005551Z,query,q10_alert_nws_live,3,SUCCESS,2026-12-08T00:57:15+00:00,2026-12-08T00:57:15+00:00,0.09,
+stream-20261208T020534Z,stream,dw.fact_nws_alert,442,SUCCESS,2026-12-08T02:05:36+00:00,2026-12-08T02:05:37+00:00,1.6,"{""alert_feed"": 442, ""baru"": 25, ""diperbarui"": 417, ""dinonaktifkan"": 167, ""total_tabel"": 611}"
+stream-20261208T020555Z,stream,dw.fact_nws_alert,442,SUCCESS,2026-12-08T02:05:56+00:00,2026-12-08T02:05:57+00:00,1.365,"{""alert_feed"": 442, ""baru"": 0, ""diperbarui"": 442, ""dinonaktifkan"": 0, ""total_tabel"": 611}"
+20261208T020933Z,load,dw.dim_date,2174,SUCCESS,2026-12-08T02:09:55+00:00,2026-12-08T02:09:56+00:00,0.363,
+20261208T020933Z,load,dw.dim_state,61,SUCCESS,2026-12-08T02:09:56+00:00,2026-12-08T02:09:56+00:00,0.175,
+20261208T020933Z,load,dw.dim_location,249,SUCCESS,2026-12-08T02:09:56+00:00,2026-12-08T02:09:56+00:00,0.183,
+20261208T020933Z,load,dw.dim_event_type,32,SUCCESS,2026-12-08T02:09:56+00:00,2026-12-08T02:09:56+00:00,0.173,
+20261208T020933Z,load,dw.dim_severity,7,SUCCESS,2026-12-08T02:09:56+00:00,2026-12-08T02:09:57+00:00,0.18,
+20261208T020933Z,load,dw.fact_weather_event,284793,SUCCESS,2026-12-08T02:09:57+00:00,2026-12-08T02:10:32+00:00,35.133,
+20261208T020933Z,load,dw.fact_nws_alert,442,SUCCESS,2026-12-08T02:10:32+00:00,2026-12-08T02:10:32+00:00,0.291,
+20261208T020933Z,verify,dw.dim_date,2174,SUCCESS,2026-12-08T02:10:32+00:00,2026-12-08T02:10:33+00:00,0.207,diharapkan 2174
+20261208T020933Z,verify,dw.dim_state,61,SUCCESS,2026-12-08T02:10:33+00:00,2026-12-08T02:10:33+00:00,0.092,diharapkan 61
+20261208T020933Z,verify,dw.dim_location,249,SUCCESS,2026-12-08T02:10:33+00:00,2026-12-08T02:10:33+00:00,0.097,diharapkan 249
+20261208T020933Z,verify,dw.dim_event_type,32,SUCCESS,2026-12-08T02:10:33+00:00,2026-12-08T02:10:33+00:00,0.096,diharapkan 32
+20261208T020933Z,verify,dw.dim_severity,7,SUCCESS,2026-12-08T02:10:33+00:00,2026-12-08T02:10:33+00:00,0.09,diharapkan 7
+20261208T020933Z,verify,dw.fact_weather_event,284793,SUCCESS,2026-12-08T02:10:33+00:00,2026-12-08T02:10:34+00:00,0.245,diharapkan 284793
+20261208T020933Z,verify,dw.fact_nws_alert,442,SUCCESS,2026-12-08T02:10:34+00:00,2026-12-08T02:10:34+00:00,0.087,diharapkan 442
+20261208T020933Z,query,q01_ringkasan_per_tipe,7,SUCCESS,2026-12-08T02:10:35+00:00,2026-12-08T02:10:35+00:00,0.355,
+20261208T020933Z,query,q02_tren_bulanan,158,SUCCESS,2026-12-08T02:10:35+00:00,2026-12-08T02:10:36+00:00,0.325,
+20261208T020933Z,query,q03_top_state_parah,10,SUCCESS,2026-12-08T02:10:36+00:00,2026-12-08T02:10:36+00:00,0.336,
+20261208T020933Z,query,q04_distribusi_jam_lokal,24,SUCCESS,2026-12-08T02:10:36+00:00,2026-12-08T02:10:36+00:00,0.173,
+20261208T020933Z,query,q05_hari_kerja_vs_akhir_pekan,2,SUCCESS,2026-12-08T02:10:37+00:00,2026-12-08T02:10:37+00:00,0.234,
+20261208T020933Z,query,q06_musim_x_tipe,28,SUCCESS,2026-12-08T02:10:37+00:00,2026-12-08T02:10:37+00:00,0.266,
+20261208T020933Z,query,q07_severity_per_region,24,SUCCESS,2026-12-08T02:10:37+00:00,2026-12-08T02:10:38+00:00,0.325,
+20261208T020933Z,query,q08_ringkasan_outlier_imputasi,1,SUCCESS,2026-12-08T02:10:38+00:00,2026-12-08T02:10:38+00:00,0.149,
+20261208T020933Z,query,q09_bandara_teraktif_dan_alert_nws,10,SUCCESS,2026-12-08T02:10:38+00:00,2026-12-08T02:10:38+00:00,0.4,
+20261208T020933Z,query,q10_alert_nws_live,3,SUCCESS,2026-12-08T02:10:38+00:00,2026-12-08T02:10:38+00:00,0.091,
+stream-20261208T021040Z,stream,dw.fact_nws_alert,442,SUCCESS,2026-12-08T02:10:42+00:00,2026-12-08T02:10:43+00:00,1.452,"{""alert_feed"": 442, ""baru"": 0, ""diperbarui"": 442, ""dinonaktifkan"": 0, ""total_tabel"": 442}"
+stream-20261208T021540Z,stream,dw.fact_nws_alert,444,SUCCESS,2026-12-08T02:15:42+00:00,2026-12-08T02:15:43+00:00,1.358,"{""alert_feed"": 444, ""baru"": 3, ""diperbarui"": 441, ""dinonaktifkan"": 0, ""total_tabel"": 445}"
+stream-20261208T022041Z,stream,dw.fact_nws_alert,444,SUCCESS,2026-12-08T02:20:43+00:00,2026-12-08T02:20:44+00:00,1.572,"{""alert_feed"": 444, ""baru"": 0, ""diperbarui"": 444, ""dinonaktifkan"": 0, ""total_tabel"": 445}"
+stream-20261208T022542Z,stream,dw.fact_nws_alert,443,SUCCESS,2026-12-08T02:25:43+00:00,2026-12-08T02:25:44+00:00,1.393,"{""alert_feed"": 443, ""baru"": 2, ""diperbarui"": 441, ""dinonaktifkan"": 3, ""total_tabel"": 447}"
+stream-20261208T023043Z,stream,dw.fact_nws_alert,443,SUCCESS,2026-12-08T02:30:45+00:00,2026-12-08T02:30:47+00:00,2.159,"{""alert_feed"": 443, ""baru"": 0, ""diperbarui"": 443, ""dinonaktifkan"": 0, ""total_tabel"": 447}"
+stream-20261208T023543Z,stream,dw.fact_nws_alert,444,SUCCESS,2026-12-08T02:35:44+00:00,2026-12-08T02:35:46+00:00,1.739,"{""alert_feed"": 444, ""baru"": 1, ""diperbarui"": 443, ""dinonaktifkan"": 0, ""total_tabel"": 448}"
+stream-20261208T024043Z,stream,dw.fact_nws_alert,444,SUCCESS,2026-12-08T02:40:45+00:00,2026-12-08T02:40:46+00:00,1.526,"{""alert_feed"": 444, ""baru"": 2, ""diperbarui"": 442, ""dinonaktifkan"": 2, ""total_tabel"": 450}"
+stream-20261208T024543Z,stream,dw.fact_nws_alert,444,SUCCESS,2026-12-08T02:45:45+00:00,2026-12-08T02:45:46+00:00,1.402,"{""alert_feed"": 444, ""baru"": 0, ""diperbarui"": 444, ""dinonaktifkan"": 0, ""total_tabel"": 450}"
+stream-20261208T025043Z,stream,dw.fact_nws_alert,445,SUCCESS,2026-12-08T02:50:45+00:00,2026-12-08T02:50:47+00:00,1.465,"{""alert_feed"": 445, ""baru"": 8, ""diperbarui"": 437, ""dinonaktifkan"": 4, ""total_tabel"": 458}"
+stream-20261208T025544Z,stream,dw.fact_nws_alert,448,SUCCESS,2026-12-08T02:55:46+00:00,2026-12-08T02:55:48+00:00,1.369,"{""alert_feed"": 448, ""baru"": 10, ""diperbarui"": 438, ""dinonaktifkan"": 5, ""total_tabel"": 468}"
+stream-20261208T030045Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T03:00:48+00:00,2026-12-08T03:00:50+00:00,1.381,"{""alert_feed"": 428, ""baru"": 6, ""diperbarui"": 422, ""dinonaktifkan"": 26, ""total_tabel"": 474}"
+stream-20261208T030545Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T03:05:46+00:00,2026-12-08T03:05:48+00:00,1.38,"{""alert_feed"": 432, ""baru"": 5, ""diperbarui"": 427, ""dinonaktifkan"": 1, ""total_tabel"": 479}"
+stream-20261208T031045Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T03:10:46+00:00,2026-12-08T03:10:48+00:00,1.359,"{""alert_feed"": 432, ""baru"": 1, ""diperbarui"": 431, ""dinonaktifkan"": 1, ""total_tabel"": 480}"
+stream-20261208T031545Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T03:15:46+00:00,2026-12-08T03:15:48+00:00,1.435,"{""alert_feed"": 432, ""baru"": 1, ""diperbarui"": 431, ""dinonaktifkan"": 0, ""total_tabel"": 481}"
+stream-20261208T032045Z,stream,dw.fact_nws_alert,433,SUCCESS,2026-12-08T03:20:46+00:00,2026-12-08T03:20:48+00:00,1.386,"{""alert_feed"": 433, ""baru"": 1, ""diperbarui"": 432, ""dinonaktifkan"": 0, ""total_tabel"": 482}"
+stream-20261208T032545Z,stream,dw.fact_nws_alert,433,SUCCESS,2026-12-08T03:25:46+00:00,2026-12-08T03:25:48+00:00,1.355,"{""alert_feed"": 433, ""baru"": 0, ""diperbarui"": 433, ""dinonaktifkan"": 0, ""total_tabel"": 482}"
+stream-20261208T033046Z,stream,dw.fact_nws_alert,433,SUCCESS,2026-12-08T03:30:48+00:00,2026-12-08T03:30:49+00:00,1.427,"{""alert_feed"": 433, ""baru"": 0, ""diperbarui"": 433, ""dinonaktifkan"": 0, ""total_tabel"": 482}"
+stream-20261208T033547Z,stream,dw.fact_nws_alert,433,SUCCESS,2026-12-08T03:35:48+00:00,2026-12-08T03:35:50+00:00,1.377,"{""alert_feed"": 433, ""baru"": 0, ""diperbarui"": 433, ""dinonaktifkan"": 0, ""total_tabel"": 482}"
+stream-20261208T034047Z,stream,dw.fact_nws_alert,433,SUCCESS,2026-12-08T03:40:49+00:00,2026-12-08T03:40:51+00:00,1.466,"{""alert_feed"": 433, ""baru"": 0, ""diperbarui"": 433, ""dinonaktifkan"": 0, ""total_tabel"": 482}"
+stream-20261208T034548Z,stream,dw.fact_nws_alert,434,SUCCESS,2026-12-08T03:45:49+00:00,2026-12-08T03:45:51+00:00,1.374,"{""alert_feed"": 434, ""baru"": 3, ""diperbarui"": 431, ""dinonaktifkan"": 2, ""total_tabel"": 485}"
+stream-20261208T035049Z,stream,dw.fact_nws_alert,434,SUCCESS,2026-12-08T03:50:50+00:00,2026-12-08T03:50:52+00:00,1.382,"{""alert_feed"": 434, ""baru"": 1, ""diperbarui"": 433, ""dinonaktifkan"": 1, ""total_tabel"": 486}"
+stream-20261208T035549Z,stream,dw.fact_nws_alert,434,SUCCESS,2026-12-08T03:55:51+00:00,2026-12-08T03:55:52+00:00,1.333,"{""alert_feed"": 434, ""baru"": 0, ""diperbarui"": 434, ""dinonaktifkan"": 0, ""total_tabel"": 486}"
+stream-20261208T040049Z,stream,dw.fact_nws_alert,431,SUCCESS,2026-12-08T04:00:51+00:00,2026-12-08T04:00:53+00:00,1.333,"{""alert_feed"": 431, ""baru"": 6, ""diperbarui"": 425, ""dinonaktifkan"": 7, ""total_tabel"": 492}"
+stream-20261208T040550Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T04:05:51+00:00,2026-12-08T04:05:53+00:00,1.366,"{""alert_feed"": 432, ""baru"": 1, ""diperbarui"": 431, ""dinonaktifkan"": 0, ""total_tabel"": 493}"
+stream-20261208T041050Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T04:10:51+00:00,2026-12-08T04:10:53+00:00,1.345,"{""alert_feed"": 432, ""baru"": 0, ""diperbarui"": 432, ""dinonaktifkan"": 0, ""total_tabel"": 493}"
+stream-20261208T041551Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T04:15:53+00:00,2026-12-08T04:15:54+00:00,1.44,"{""alert_feed"": 432, ""baru"": 1, ""diperbarui"": 431, ""dinonaktifkan"": 0, ""total_tabel"": 494}"
+stream-20261208T042051Z,stream,dw.fact_nws_alert,432,SUCCESS,2026-12-08T04:20:53+00:00,2026-12-08T04:20:54+00:00,1.328,"{""alert_feed"": 432, ""baru"": 0, ""diperbarui"": 432, ""dinonaktifkan"": 0, ""total_tabel"": 494}"
+stream-20261208T042551Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:25:53+00:00,2026-12-08T04:25:54+00:00,1.456,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 4, ""total_tabel"": 494}"
+stream-20261208T043051Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:30:53+00:00,2026-12-08T04:30:54+00:00,1.527,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 494}"
+stream-20261208T043552Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:35:53+00:00,2026-12-08T04:35:54+00:00,1.346,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 494}"
+stream-20261208T044053Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:40:54+00:00,2026-12-08T04:40:55+00:00,1.459,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 494}"
+stream-20261208T044553Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:45:54+00:00,2026-12-08T04:45:55+00:00,1.344,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 494}"
+stream-20261208T045054Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:50:55+00:00,2026-12-08T04:50:57+00:00,1.374,"{""alert_feed"": 428, ""baru"": 1, ""diperbarui"": 427, ""dinonaktifkan"": 1, ""total_tabel"": 495}"
+stream-20261208T045554Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T04:55:55+00:00,2026-12-08T04:55:57+00:00,1.396,"{""alert_feed"": 428, ""baru"": 7, ""diperbarui"": 421, ""dinonaktifkan"": 7, ""total_tabel"": 502}"
+stream-20261208T050054Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:00:58+00:00,2026-12-08T05:00:59+00:00,1.418,"{""alert_feed"": 428, ""baru"": 8, ""diperbarui"": 420, ""dinonaktifkan"": 8, ""total_tabel"": 510}"
+stream-20261208T050554Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:05:56+00:00,2026-12-08T05:05:57+00:00,1.451,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 510}"
+stream-20261208T051054Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:10:56+00:00,2026-12-08T05:10:58+00:00,1.378,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 510}"
+stream-20261208T051555Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:15:56+00:00,2026-12-08T05:15:58+00:00,1.512,"{""alert_feed"": 428, ""baru"": 15, ""diperbarui"": 413, ""dinonaktifkan"": 10, ""total_tabel"": 525}"
+stream-20261208T052055Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:20:56+00:00,2026-12-08T05:20:58+00:00,1.417,"{""alert_feed"": 428, ""baru"": 2, ""diperbarui"": 426, ""dinonaktifkan"": 2, ""total_tabel"": 527}"
+stream-20261208T052556Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:25:57+00:00,2026-12-08T05:25:59+00:00,1.52,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 527}"
+stream-20261208T053056Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:30:57+00:00,2026-12-08T05:30:59+00:00,1.448,"{""alert_feed"": 428, ""baru"": 4, ""diperbarui"": 424, ""dinonaktifkan"": 4, ""total_tabel"": 531}"
+stream-20261208T053556Z,stream,dw.fact_nws_alert,428,SUCCESS,2026-12-08T05:35:57+00:00,2026-12-08T05:35:59+00:00,1.427,"{""alert_feed"": 428, ""baru"": 0, ""diperbarui"": 428, ""dinonaktifkan"": 0, ""total_tabel"": 531}"
+stream-20261208T054056Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T05:40:58+00:00,2026-12-08T05:40:59+00:00,1.355,"{""alert_feed"": 427, ""baru"": 10, ""diperbarui"": 417, ""dinonaktifkan"": 11, ""total_tabel"": 541}"
+stream-20261208T054556Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T05:45:58+00:00,2026-12-08T05:45:59+00:00,1.359,"{""alert_feed"": 427, ""baru"": 0, ""diperbarui"": 427, ""dinonaktifkan"": 0, ""total_tabel"": 541}"
+stream-20261208T055056Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T05:50:58+00:00,2026-12-08T05:51:00+00:00,1.408,"{""alert_feed"": 427, ""baru"": 0, ""diperbarui"": 427, ""dinonaktifkan"": 0, ""total_tabel"": 541}"
+stream-20261208T055557Z,stream,dw.fact_nws_alert,430,SUCCESS,2026-12-08T05:55:58+00:00,2026-12-08T05:56:00+00:00,1.458,"{""alert_feed"": 430, ""baru"": 7, ""diperbarui"": 423, ""dinonaktifkan"": 4, ""total_tabel"": 548}"
+stream-20261208T060057Z,stream,dw.fact_nws_alert,424,SUCCESS,2026-12-08T06:01:00+00:00,2026-12-08T06:01:01+00:00,1.389,"{""alert_feed"": 424, ""baru"": 0, ""diperbarui"": 424, ""dinonaktifkan"": 6, ""total_tabel"": 548}"
+stream-20261208T060557Z,stream,dw.fact_nws_alert,426,SUCCESS,2026-12-08T06:05:59+00:00,2026-12-08T06:06:00+00:00,1.423,"{""alert_feed"": 426, ""baru"": 6, ""diperbarui"": 420, ""dinonaktifkan"": 3, ""total_tabel"": 554}"
+stream-20261208T061057Z,stream,dw.fact_nws_alert,426,SUCCESS,2026-12-08T06:10:59+00:00,2026-12-08T06:11:00+00:00,1.439,"{""alert_feed"": 426, ""baru"": 1, ""diperbarui"": 425, ""dinonaktifkan"": 1, ""total_tabel"": 555}"
+stream-20261208T061557Z,stream,dw.fact_nws_alert,426,SUCCESS,2026-12-08T06:15:59+00:00,2026-12-08T06:16:00+00:00,1.462,"{""alert_feed"": 426, ""baru"": 0, ""diperbarui"": 426, ""dinonaktifkan"": 0, ""total_tabel"": 555}"
+stream-20261208T062058Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T06:20:59+00:00,2026-12-08T06:21:00+00:00,1.372,"{""alert_feed"": 427, ""baru"": 2, ""diperbarui"": 425, ""dinonaktifkan"": 0, ""total_tabel"": 557}"
+stream-20261208T062558Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T06:25:59+00:00,2026-12-08T06:26:00+00:00,1.334,"{""alert_feed"": 427, ""baru"": 0, ""diperbarui"": 427, ""dinonaktifkan"": 0, ""total_tabel"": 557}"
+stream-20261208T063059Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T06:31:00+00:00,2026-12-08T06:31:01+00:00,1.342,"{""alert_feed"": 427, ""baru"": 1, ""diperbarui"": 426, ""dinonaktifkan"": 1, ""total_tabel"": 558}"
+stream-20261208T063559Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T06:36:01+00:00,2026-12-08T06:36:02+00:00,1.42,"{""alert_feed"": 427, ""baru"": 0, ""diperbarui"": 427, ""dinonaktifkan"": 0, ""total_tabel"": 558}"
+stream-20261208T064100Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T06:41:01+00:00,2026-12-08T06:41:02+00:00,1.34,"{""alert_feed"": 427, ""baru"": 1, ""diperbarui"": 426, ""dinonaktifkan"": 1, ""total_tabel"": 559}"
+stream-20261208T064600Z,stream,dw.fact_nws_alert,425,SUCCESS,2026-12-08T06:46:02+00:00,2026-12-08T06:46:03+00:00,1.348,"{""alert_feed"": 425, ""baru"": 2, ""diperbarui"": 423, ""dinonaktifkan"": 4, ""total_tabel"": 561}"
+stream-20261208T065101Z,stream,dw.fact_nws_alert,429,SUCCESS,2026-12-08T06:51:03+00:00,2026-12-08T06:51:04+00:00,1.348,"{""alert_feed"": 429, ""baru"": 7, ""diperbarui"": 422, ""dinonaktifkan"": 1, ""total_tabel"": 568}"
+stream-20261208T065602Z,stream,dw.fact_nws_alert,429,SUCCESS,2026-12-08T06:56:03+00:00,2026-12-08T06:56:05+00:00,1.352,"{""alert_feed"": 429, ""baru"": 2, ""diperbarui"": 427, ""dinonaktifkan"": 2, ""total_tabel"": 570}"
+stream-20261208T070102Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T07:01:03+00:00,2026-12-08T07:01:05+00:00,1.334,"{""alert_feed"": 427, ""baru"": 0, ""diperbarui"": 427, ""dinonaktifkan"": 2, ""total_tabel"": 570}"
+stream-20261208T070602Z,stream,dw.fact_nws_alert,427,SUCCESS,2026-12-08T07:06:04+00:00,2026-12-08T07:06:05+00:00,1.342,"{""alert_feed"": 427, ""baru"": 1, ""diperbarui"": 426, ""dinonaktifkan"": 0, ""total_tabel"": 571}"
+stream-20261208T071102Z,stream,dw.fact_nws_alert,431,SUCCESS,2026-12-08T07:11:04+00:00,2026-12-08T07:11:05+00:00,1.349,"{""alert_feed"": 431, ""baru"": 5, ""diperbarui"": 426, ""dinonaktifkan"": 1, ""total_tabel"": 576}"
+stream-20261208T071603Z,stream,dw.fact_nws_alert,431,SUCCESS,2026-12-08T07:16:05+00:00,2026-12-08T07:16:06+00:00,1.37,"{""alert_feed"": 431, ""baru"": 0, ""diperbarui"": 431, ""dinonaktifkan"": 0, ""total_tabel"": 576}"
+stream-20261208T072103Z,stream,dw.fact_nws_alert,433,SUCCESS,2026-12-08T07:21:05+00:00,2026-12-08T07:21:06+00:00,1.507,"{""alert_feed"": 433, ""baru"": 4, ""diperbarui"": 429, ""dinonaktifkan"": 1, ""total_tabel"": 580}"
+stream-20261208T101318Z,stream,dw.fact_nws_alert,437,SUCCESS,2026-12-08T10:13:24+00:00,2026-12-08T10:13:25+00:00,1.64,"{""alert_feed"": 437, ""baru"": 70, ""diperbarui"": 367, ""dinonaktifkan"": 50, ""total_tabel"": 650}"
+20261213T083844Z,load,dw.dim_date,2176,SUCCESS,2026-12-13T08:39:06+00:00,2026-12-13T08:39:07+00:00,0.377,
+20261213T083844Z,load,dw.dim_state,63,SUCCESS,2026-12-13T08:39:07+00:00,2026-12-13T08:39:07+00:00,0.179,
+20261213T083844Z,load,dw.dim_location,249,SUCCESS,2026-12-13T08:39:07+00:00,2026-12-13T08:39:07+00:00,0.19,
+20261213T083844Z,load,dw.dim_event_type,35,SUCCESS,2026-12-13T08:39:07+00:00,2026-12-13T08:39:07+00:00,0.179,
+20261213T083844Z,load,dw.dim_severity,7,SUCCESS,2026-12-13T08:39:08+00:00,2026-12-13T08:39:08+00:00,0.179,
+20261213T083844Z,load,dw.fact_weather_event,284793,SUCCESS,2026-12-13T08:39:08+00:00,2026-12-13T08:39:44+00:00,36.014,
+20261213T083844Z,load,dw.fact_nws_alert,635,SUCCESS,2026-12-13T08:39:44+00:00,2026-12-13T08:39:44+00:00,0.328,
+20261213T083844Z,verify,dw.dim_date,2176,SUCCESS,2026-12-13T08:39:44+00:00,2026-12-13T08:39:45+00:00,0.197,diharapkan 2176
+20261213T083844Z,verify,dw.dim_state,63,SUCCESS,2026-12-13T08:39:45+00:00,2026-12-13T08:39:45+00:00,0.089,diharapkan 63
+20261213T083844Z,verify,dw.dim_location,249,SUCCESS,2026-12-13T08:39:45+00:00,2026-12-13T08:39:45+00:00,0.09,diharapkan 249
+20261213T083844Z,verify,dw.dim_event_type,35,SUCCESS,2026-12-13T08:39:45+00:00,2026-12-13T08:39:45+00:00,0.089,diharapkan 35
+20261213T083844Z,verify,dw.dim_severity,7,SUCCESS,2026-12-13T08:39:45+00:00,2026-12-13T08:39:45+00:00,0.088,diharapkan 7
+20261213T083844Z,verify,dw.fact_weather_event,284793,SUCCESS,2026-12-13T08:39:45+00:00,2026-12-13T08:39:46+00:00,0.149,diharapkan 284793
+20261213T083844Z,verify,dw.fact_nws_alert,635,SUCCESS,2026-12-13T08:39:46+00:00,2026-12-13T08:39:46+00:00,0.087,diharapkan 635
+20261213T083844Z,query,q01_ringkasan_per_tipe,7,SUCCESS,2026-12-13T08:39:47+00:00,2026-12-13T08:39:47+00:00,0.339,
+20261213T083844Z,query,q02_tren_bulanan,158,SUCCESS,2026-12-13T08:39:47+00:00,2026-12-13T08:39:48+00:00,0.322,
+20261213T083844Z,query,q03_top_state_parah,10,SUCCESS,2026-12-13T08:39:48+00:00,2026-12-13T08:39:48+00:00,0.329,
+20261213T083844Z,query,q04_distribusi_jam_lokal,24,SUCCESS,2026-12-13T08:39:48+00:00,2026-12-13T08:39:48+00:00,0.175,
+20261213T083844Z,query,q05_hari_kerja_vs_akhir_pekan,2,SUCCESS,2026-12-13T08:39:48+00:00,2026-12-13T08:39:49+00:00,0.226,
+20261213T083844Z,query,q06_musim_x_tipe,28,SUCCESS,2026-12-13T08:39:49+00:00,2026-12-13T08:39:49+00:00,0.266,
+20261213T083844Z,query,q07_severity_per_region,24,SUCCESS,2026-12-13T08:39:49+00:00,2026-12-13T08:39:49+00:00,0.318,
+20261213T083844Z,query,q08_ringkasan_outlier_imputasi,1,SUCCESS,2026-12-13T08:39:49+00:00,2026-12-13T08:39:50+00:00,0.149,
+20261213T083844Z,query,q09_bandara_teraktif_dan_alert_nws,10,SUCCESS,2026-12-13T08:39:50+00:00,2026-12-13T08:39:50+00:00,0.405,
+20261213T083844Z,query,q10_alert_nws_live,3,SUCCESS,2026-12-13T08:39:50+00:00,2026-12-13T08:39:50+00:00,0.091,
+stream-20261213T084121Z,stream,dw.fact_nws_alert,636,SUCCESS,2026-12-13T08:41:22+00:00,2026-12-13T08:41:24+00:00,1.779,"{""alert_feed"": 636, ""baru"": 1, ""diperbarui"": 635, ""dinonaktifkan"": 0, ""total_tabel"": 636}"
+stream-20261213T084621Z,stream,dw.fact_nws_alert,638,SUCCESS,2026-12-13T08:46:23+00:00,2026-12-13T08:46:24+00:00,1.472,"{""alert_feed"": 638, ""baru"": 3, ""diperbarui"": 635, ""dinonaktifkan"": 0, ""total_tabel"": 639}"
+stream-20261213T085122Z,stream,dw.fact_nws_alert,643,SUCCESS,2026-12-13T08:51:25+00:00,2026-12-13T08:51:26+00:00,1.851,"{""alert_feed"": 643, ""baru"": 11, ""diperbarui"": 632, ""dinonaktifkan"": 0, ""total_tabel"": 650}"
+stream-20261213T085622Z,stream,dw.fact_nws_alert,643,SUCCESS,2026-12-13T08:56:24+00:00,2026-12-13T08:56:25+00:00,1.615,"{""alert_feed"": 643, ""baru"": 2, ""diperbarui"": 641, ""dinonaktifkan"": 2, ""total_tabel"": 652}"
+stream-20261213T090123Z,stream,dw.fact_nws_alert,638,SUCCESS,2026-12-13T09:01:26+00:00,2026-12-13T09:01:27+00:00,1.472,"{""alert_feed"": 638, ""baru"": 1, ""diperbarui"": 637, ""dinonaktifkan"": 6, ""total_tabel"": 653}"
+stream-20261213T090624Z,stream,dw.fact_nws_alert,628,SUCCESS,2026-12-13T09:06:25+00:00,2026-12-13T09:06:27+00:00,1.511,"{""alert_feed"": 628, ""baru"": 10, ""diperbarui"": 618, ""dinonaktifkan"": 18, ""total_tabel"": 663}"
+stream-20261213T091124Z,stream,dw.fact_nws_alert,628,SUCCESS,2026-12-13T09:11:26+00:00,2026-12-13T09:11:28+00:00,1.643,"{""alert_feed"": 628, ""baru"": 0, ""diperbarui"": 628, ""dinonaktifkan"": 0, ""total_tabel"": 663}"
+stream-20261213T091625Z,stream,dw.fact_nws_alert,628,SUCCESS,2026-12-13T09:16:27+00:00,2026-12-13T09:16:28+00:00,1.554,"{""alert_feed"": 628, ""baru"": 0, ""diperbarui"": 628, ""dinonaktifkan"": 0, ""total_tabel"": 663}"
+stream-20261213T092126Z,stream,dw.fact_nws_alert,633,SUCCESS,2026-12-13T09:21:27+00:00,2026-12-13T09:21:29+00:00,1.553,"{""alert_feed"": 633, ""baru"": 9, ""diperbarui"": 624, ""dinonaktifkan"": 3, ""total_tabel"": 672}"
+stream-20261213T092626Z,stream,dw.fact_nws_alert,633,SUCCESS,2026-12-13T09:26:27+00:00,2026-12-13T09:26:29+00:00,1.561,"{""alert_feed"": 633, ""baru"": 0, ""diperbarui"": 633, ""dinonaktifkan"": 0, ""total_tabel"": 672}"
+stream-20261213T093126Z,stream,dw.fact_nws_alert,635,SUCCESS,2026-12-13T09:31:28+00:00,2026-12-13T09:31:29+00:00,1.519,"{""alert_feed"": 635, ""baru"": 10, ""diperbarui"": 625, ""dinonaktifkan"": 2, ""total_tabel"": 682}"
+stream-20261213T093627Z,stream,dw.fact_nws_alert,638,SUCCESS,2026-12-13T09:36:28+00:00,2026-12-13T09:36:30+00:00,1.481,"{""alert_feed"": 638, ""baru"": 5, ""diperbarui"": 633, ""dinonaktifkan"": 1, ""total_tabel"": 687}"
+stream-20261213T094127Z,stream,dw.fact_nws_alert,639,SUCCESS,2026-12-13T09:41:29+00:00,2026-12-13T09:41:30+00:00,1.502,"{""alert_feed"": 639, ""baru"": 7, ""diperbarui"": 632, ""dinonaktifkan"": 1, ""total_tabel"": 694}"
+stream-20261213T094627Z,stream,dw.fact_nws_alert,637,SUCCESS,2026-12-13T09:46:29+00:00,2026-12-13T09:46:31+00:00,1.532,"{""alert_feed"": 637, ""baru"": 0, ""diperbarui"": 637, ""dinonaktifkan"": 2, ""total_tabel"": 694}"
+stream-20261213T095128Z,stream,dw.fact_nws_alert,637,SUCCESS,2026-12-13T09:51:29+00:00,2026-12-13T09:51:31+00:00,1.562,"{""alert_feed"": 637, ""baru"": 0, ""diperbarui"": 637, ""dinonaktifkan"": 0, ""total_tabel"": 694}"
+stream-20261213T095628Z,stream,dw.fact_nws_alert,638,SUCCESS,2026-12-13T09:56:30+00:00,2026-12-13T09:56:31+00:00,1.595,"{""alert_feed"": 638, ""baru"": 1, ""diperbarui"": 637, ""dinonaktifkan"": 0, ""total_tabel"": 695}"
+stream-20261213T100129Z,stream,dw.fact_nws_alert,637,SUCCESS,2026-12-13T10:01:31+00:00,2026-12-13T10:01:32+00:00,1.759,"{""alert_feed"": 637, ""baru"": 6, ""diperbarui"": 631, ""dinonaktifkan"": 7, ""total_tabel"": 701}"
+stream-20261213T100630Z,stream,dw.fact_nws_alert,637,SUCCESS,2026-12-13T10:06:31+00:00,2026-12-13T10:06:33+00:00,1.574,"{""alert_feed"": 637, ""baru"": 13, ""diperbarui"": 624, ""dinonaktifkan"": 13, ""total_tabel"": 714}"
+stream-20261213T101130Z,stream,dw.fact_nws_alert,637,SUCCESS,2026-12-13T10:11:32+00:00,2026-12-13T10:11:34+00:00,1.586,"{""alert_feed"": 637, ""baru"": 0, ""diperbarui"": 637, ""dinonaktifkan"": 0, ""total_tabel"": 714}"
+stream-20261213T101630Z,stream,dw.fact_nws_alert,636,SUCCESS,2026-12-13T10:16:32+00:00,2026-12-13T10:16:33+00:00,1.584,"{""alert_feed"": 636, ""baru"": 2, ""diperbarui"": 634, ""dinonaktifkan"": 0, ""total_tabel"": 716}"
+stream-20261213T102131Z,stream,dw.fact_nws_alert,636,SUCCESS,2026-12-13T10:21:32+00:00,2026-12-13T10:21:34+00:00,1.498,"{""alert_feed"": 636, ""baru"": 0, ""diperbarui"": 636, ""dinonaktifkan"": 0, ""total_tabel"": 716}"
+stream-20261213T102631Z,stream,dw.fact_nws_alert,636,SUCCESS,2026-12-13T10:26:33+00:00,2026-12-13T10:26:34+00:00,1.541,"{""alert_feed"": 636, ""baru"": 0, ""diperbarui"": 636, ""dinonaktifkan"": 0, ""total_tabel"": 716}"
+stream-20261213T103131Z,stream,dw.fact_nws_alert,635,SUCCESS,2026-12-13T10:31:33+00:00,2026-12-13T10:31:34+00:00,1.518,"{""alert_feed"": 635, ""baru"": 1, ""diperbarui"": 634, ""dinonaktifkan"": 1, ""total_tabel"": 717}"
+stream-20261213T103632Z,stream,dw.fact_nws_alert,635,SUCCESS,2026-12-13T10:36:34+00:00,2026-12-13T10:36:35+00:00,1.506,"{""alert_feed"": 635, ""baru"": 2, ""diperbarui"": 633, ""dinonaktifkan"": 0, ""total_tabel"": 719}"
+stream-20261213T104132Z,stream,dw.fact_nws_alert,637,SUCCESS,2026-12-13T10:41:34+00:00,2026-12-13T10:41:36+00:00,1.552,"{""alert_feed"": 637, ""baru"": 2, ""diperbarui"": 635, ""dinonaktifkan"": 0, ""total_tabel"": 721}"
+stream-20261213T104633Z,stream,dw.fact_nws_alert,659,SUCCESS,2026-12-13T10:46:35+00:00,2026-12-13T10:46:36+00:00,1.472,"{""alert_feed"": 659, ""baru"": 27, ""diperbarui"": 632, ""dinonaktifkan"": 5, ""total_tabel"": 748}"
+stream-20261213T105133Z,stream,dw.fact_nws_alert,659,SUCCESS,2026-12-13T10:51:35+00:00,2026-12-13T10:51:36+00:00,1.56,"{""alert_feed"": 659, ""baru"": 0, ""diperbarui"": 659, ""dinonaktifkan"": 0, ""total_tabel"": 748}"
+stream-20261213T105634Z,stream,dw.fact_nws_alert,659,SUCCESS,2026-12-13T10:56:35+00:00,2026-12-13T10:56:37+00:00,1.715,"{""alert_feed"": 659, ""baru"": 0, ""diperbarui"": 659, ""dinonaktifkan"": 0, ""total_tabel"": 748}"
+stream-20261213T110134Z,stream,dw.fact_nws_alert,659,SUCCESS,2026-12-13T11:01:36+00:00,2026-12-13T11:01:37+00:00,1.547,"{""alert_feed"": 659, ""baru"": 7, ""diperbarui"": 652, ""dinonaktifkan"": 7, ""total_tabel"": 755}"
+stream-20261213T110634Z,stream,dw.fact_nws_alert,659,SUCCESS,2026-12-13T11:06:36+00:00,2026-12-13T11:06:38+00:00,1.534,"{""alert_feed"": 659, ""baru"": 0, ""diperbarui"": 659, ""dinonaktifkan"": 0, ""total_tabel"": 755}"
+stream-20261213T111135Z,stream,dw.fact_nws_alert,659,SUCCESS,2026-12-13T11:11:37+00:00,2026-12-13T11:11:38+00:00,1.525,"{""alert_feed"": 659, ""baru"": 0, ""diperbarui"": 659, ""dinonaktifkan"": 0, ""total_tabel"": 755}"
+stream-20261213T111635Z,stream,dw.fact_nws_alert,660,SUCCESS,2026-12-13T11:16:37+00:00,2026-12-13T11:16:38+00:00,1.478,"{""alert_feed"": 660, ""baru"": 2, ""diperbarui"": 658, ""dinonaktifkan"": 1, ""total_tabel"": 757}"
+stream-20261213T112135Z,stream,dw.fact_nws_alert,660,SUCCESS,2026-12-13T11:21:37+00:00,2026-12-13T11:21:38+00:00,1.543,"{""alert_feed"": 660, ""baru"": 0, ""diperbarui"": 660, ""dinonaktifkan"": 0, ""total_tabel"": 757}"
+stream-20261213T112636Z,stream,dw.fact_nws_alert,661,SUCCESS,2026-12-13T11:26:37+00:00,2026-12-13T11:26:39+00:00,1.602,"{""alert_feed"": 661, ""baru"": 6, ""diperbarui"": 655, ""dinonaktifkan"": 3, ""total_tabel"": 763}"
+stream-20261213T113136Z,stream,dw.fact_nws_alert,661,SUCCESS,2026-12-13T11:31:37+00:00,2026-12-13T11:31:39+00:00,1.571,"{""alert_feed"": 661, ""baru"": 0, ""diperbarui"": 661, ""dinonaktifkan"": 0, ""total_tabel"": 763}"
+stream-20261213T113636Z,stream,dw.fact_nws_alert,662,SUCCESS,2026-12-13T11:36:38+00:00,2026-12-13T11:36:39+00:00,1.524,"{""alert_feed"": 662, ""baru"": 1, ""diperbarui"": 661, ""dinonaktifkan"": 0, ""total_tabel"": 764}"
+stream-20261213T114136Z,stream,dw.fact_nws_alert,664,SUCCESS,2026-12-13T11:41:38+00:00,2026-12-13T11:41:40+00:00,1.506,"{""alert_feed"": 664, ""baru"": 7, ""diperbarui"": 657, ""dinonaktifkan"": 5, ""total_tabel"": 771}"
+stream-20261213T114637Z,stream,dw.fact_nws_alert,663,SUCCESS,2026-12-13T11:46:39+00:00,2026-12-13T11:46:40+00:00,1.5,"{""alert_feed"": 663, ""baru"": 0, ""diperbarui"": 663, ""dinonaktifkan"": 1, ""total_tabel"": 771}"
+stream-20261213T115137Z,stream,dw.fact_nws_alert,663,SUCCESS,2026-12-13T11:51:39+00:00,2026-12-13T11:51:40+00:00,1.647,"{""alert_feed"": 663, ""baru"": 0, ""diperbarui"": 663, ""dinonaktifkan"": 0, ""total_tabel"": 771}"
+stream-20261213T115638Z,stream,dw.fact_nws_alert,663,SUCCESS,2026-12-13T11:56:39+00:00,2026-12-13T11:56:41+00:00,1.49,"{""alert_feed"": 663, ""baru"": 1, ""diperbarui"": 662, ""dinonaktifkan"": 1, ""total_tabel"": 772}"
+stream-20261213T120138Z,stream,dw.fact_nws_alert,662,SUCCESS,2026-12-13T12:01:42+00:00,2026-12-13T12:01:44+00:00,1.5,"{""alert_feed"": 662, ""baru"": 14, ""diperbarui"": 648, ""dinonaktifkan"": 15, ""total_tabel"": 786}"
+stream-20261213T120638Z,stream,dw.fact_nws_alert,676,SUCCESS,2026-12-13T12:06:40+00:00,2026-12-13T12:06:41+00:00,1.518,"{""alert_feed"": 676, ""baru"": 15, ""diperbarui"": 661, ""dinonaktifkan"": 0, ""total_tabel"": 801}"
+stream-20261213T121138Z,stream,dw.fact_nws_alert,681,SUCCESS,2026-12-13T12:11:40+00:00,2026-12-13T12:11:41+00:00,1.501,"{""alert_feed"": 681, ""baru"": 20, ""diperbarui"": 661, ""dinonaktifkan"": 7, ""total_tabel"": 821}"
+stream-20261213T121639Z,stream,dw.fact_nws_alert,685,SUCCESS,2026-12-13T12:16:41+00:00,2026-12-13T12:16:42+00:00,1.5,"{""alert_feed"": 685, ""baru"": 9, ""diperbarui"": 676, ""dinonaktifkan"": 5, ""total_tabel"": 830}"
+stream-20261213T122139Z,stream,dw.fact_nws_alert,722,SUCCESS,2026-12-13T12:21:41+00:00,2026-12-13T12:21:42+00:00,1.494,"{""alert_feed"": 722, ""baru"": 38, ""diperbarui"": 684, ""dinonaktifkan"": 0, ""total_tabel"": 868}"
+stream-20261213T122640Z,stream,dw.fact_nws_alert,723,SUCCESS,2026-12-13T12:26:41+00:00,2026-12-13T12:26:43+00:00,1.514,"{""alert_feed"": 723, ""baru"": 1, ""diperbarui"": 722, ""dinonaktifkan"": 0, ""total_tabel"": 869}"
+stream-20261213T123140Z,stream,dw.fact_nws_alert,720,SUCCESS,2026-12-13T12:31:45+00:00,2026-12-13T12:31:47+00:00,1.602,"{""alert_feed"": 720, ""baru"": 1, ""diperbarui"": 719, ""dinonaktifkan"": 3, ""total_tabel"": 870}"
+stream-20261213T123641Z,stream,dw.fact_nws_alert,721,SUCCESS,2026-12-13T12:36:42+00:00,2026-12-13T12:36:44+00:00,1.489,"{""alert_feed"": 721, ""baru"": 3, ""diperbarui"": 718, ""dinonaktifkan"": 0, ""total_tabel"": 873}"
+stream-20261213T124141Z,stream,dw.fact_nws_alert,721,SUCCESS,2026-12-13T12:41:43+00:00,2026-12-13T12:41:44+00:00,1.593,"{""alert_feed"": 721, ""baru"": 0, ""diperbarui"": 721, ""dinonaktifkan"": 0, ""total_tabel"": 873}"
+stream-20261213T124642Z,stream,dw.fact_nws_alert,721,SUCCESS,2026-12-13T12:46:44+00:00,2026-12-13T12:46:45+00:00,1.461,"{""alert_feed"": 721, ""baru"": 1, ""diperbarui"": 720, ""dinonaktifkan"": 1, ""total_tabel"": 874}"
+stream-20261213T125143Z,stream,dw.fact_nws_alert,740,SUCCESS,2026-12-13T12:51:44+00:00,2026-12-13T12:51:46+00:00,1.556,"{""alert_feed"": 740, ""baru"": 22, ""diperbarui"": 718, ""dinonaktifkan"": 1, ""total_tabel"": 896}"
+stream-20261213T125643Z,stream,dw.fact_nws_alert,742,SUCCESS,2026-12-13T12:56:45+00:00,2026-12-13T12:56:47+00:00,1.527,"{""alert_feed"": 742, ""baru"": 2, ""diperbarui"": 740, ""dinonaktifkan"": 0, ""total_tabel"": 898}"
+stream-20261213T130143Z,stream,dw.fact_nws_alert,740,SUCCESS,2026-12-13T13:01:47+00:00,2026-12-13T13:01:49+00:00,1.641,"{""alert_feed"": 740, ""baru"": 1, ""diperbarui"": 739, ""dinonaktifkan"": 3, ""total_tabel"": 899}"
+stream-20261213T130644Z,stream,dw.fact_nws_alert,742,SUCCESS,2026-12-13T13:06:46+00:00,2026-12-13T13:06:48+00:00,1.711,"{""alert_feed"": 742, ""baru"": 3, ""diperbarui"": 739, ""dinonaktifkan"": 1, ""total_tabel"": 902}"
+stream-20261213T131144Z,stream,dw.fact_nws_alert,743,SUCCESS,2026-12-13T13:11:46+00:00,2026-12-13T13:11:48+00:00,1.728,"{""alert_feed"": 743, ""baru"": 1, ""diperbarui"": 742, ""dinonaktifkan"": 0, ""total_tabel"": 903}"
+stream-20261213T131644Z,stream,dw.fact_nws_alert,743,SUCCESS,2026-12-13T13:16:47+00:00,2026-12-13T13:16:48+00:00,1.47,"{""alert_feed"": 743, ""baru"": 1, ""diperbarui"": 742, ""dinonaktifkan"": 1, ""total_tabel"": 904}"
+stream-20261213T132144Z,stream,dw.fact_nws_alert,745,SUCCESS,2026-12-13T13:21:46+00:00,2026-12-13T13:21:47+00:00,1.497,"{""alert_feed"": 745, ""baru"": 4, ""diperbarui"": 741, ""dinonaktifkan"": 2, ""total_tabel"": 908}"

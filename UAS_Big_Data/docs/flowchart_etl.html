@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alur End-to-End ETL / ELT — UAS Big Data</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 2380px; }
+  body {
+    background: #EDF1F7;
+    color: #1B2430;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    padding: 30px 36px 26px;
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; gap: 20px; }
+  h1 { font-size: 32px; line-height: 1.1; color: #0F2740; letter-spacing: -0.2px; }
+  .sub { font-size: 14px; color: #475569; margin-top: 7px; }
+  .badge { flex: none; background: #0F2740; color: #E8C28E; font-weight: 600; padding: 10px 16px; border-radius: 10px; font-size: 12.5px; line-height: 1.5; text-align: right; }
+  .badge span { display: block; font-family: Consolas, monospace; font-weight: 400; color: #F4F7FB; font-size: 11.5px; }
+
+  .flow { display: grid; grid-template-columns: 1fr 1fr 1.24fr 1.16fr 1fr 1.08fr 1.08fr; gap: 22px; align-items: stretch; }
+  .col { position: relative; display: flex; flex-direction: column; }
+  .col:not(:last-child)::after {
+    content: ""; position: absolute; right: -17px; top: 21px;
+    border-left: 10px solid #8A97A6; border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+  }
+  .phead {
+    background: var(--c); color: #fff; border-radius: 11px 11px 0 0; padding: 8px 11px 9px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.1px; display: block; line-height: 1.2;
+  }
+  .ptool { display: block; margin-top: 2px; font-family: Consolas, monospace; font-weight: 400; font-size: 10.2px; opacity: 0.88; white-space: normal; }
+  .pbody {
+    background: #fff; border: 1px solid #CFD8E4; border-top: none; border-radius: 0 0 12px 12px;
+    padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; box-shadow: 0 2px 5px rgba(15,39,64,0.06);
+  }
+  .box {
+    border: 1px solid #D9E0EA; border-left: 4px solid var(--c); border-radius: 8px; padding: 7px 9px;
+    font-size: 12.1px; line-height: 1.36; background: #FBFCFE;
+  }
+  .box.soft { background: #F4F8FC; }
+  .box b.bt { display: block; font-size: 13px; color: #0F2740; margin-bottom: 2px; line-height: 1.25; }
+  .box ul { margin: 2px 0 0 15px; }
+  .box li { margin-bottom: 2px; }
+  .box li:last-child { margin-bottom: 0; }
+  .subhead { font-size: 10.8px; font-weight: 700; color: #64748B; letter-spacing: 0.7px; text-transform: uppercase; margin-top: 2px; }
+  .down { text-align: center; color: #8A97A6; font-size: 13px; line-height: 0.9; margin: -2px 0; font-weight: 700; }
+  .out {
+    font-family: Consolas, monospace; font-size: 11px; line-height: 1.4; color: #1E293B;
+    background: #F1F5F9; border: 1px dashed #94A3B8; border-radius: 7px; padding: 6px 8px; white-space: pre-line;
+  }
+  .spacer { flex: 1; min-height: 4px; }
+  .srcbox { border: 1.5px solid #2B6CB0; border-radius: 9px; padding: 8px 9px; font-size: 12.1px; line-height: 1.36; background: #EFF6FF; }
+  .srcbox b { display: block; color: #1E4E8C; font-size: 12.8px; margin-bottom: 2px; }
+  .mono { font-family: Consolas, monospace; font-size: 10.8px; }
+  .tag { display: inline-block; background: #E2E8F0; color: #334155; border-radius: 5px; padding: 1px 5px; font-family: Consolas, monospace; font-size: 10.4px; }
+
+  /* column colors */
+  .c1 { --c: #2F855A; } .c2 { --c: #2B6CB0; } .c3 { --c: #B7791F; } .c3b { --c: #C2851F; }
+  .c4 { --c: #6B46C1; } .c5 { --c: #1E3A8A; } .c6 { --c: #9C6638; }
+
+  /* warehouse mini */
+  .wbox { border: 1px solid #C7D2FE; border-radius: 8px; padding: 7px 9px; font-size: 12px; line-height: 1.36; background: #F5F7FF; }
+  .wbox b.wt { display: block; color: #1E3A8A; font-size: 12.8px; margin-bottom: 2px; }
+  .wbox .tbl { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-bottom: 1px dotted #C7D2FE; }
+  .wbox .tbl:last-child { border-bottom: none; }
+  .wbox .tk { font-family: Consolas, monospace; font-weight: 700; color: #1E293B; font-size: 11.5px; white-space: nowrap; }
+  .wbox .td { color: #475569; text-align: right; font-size: 11.1px; }
+  .factbox { background: #EEF2FF; border: 1.5px solid #1E3A8A; }
+
+  /* streaming lane */
+  .stream {
+    margin-top: 22px; border: 2px solid #0F766E; border-radius: 14px; background: #F0FDFA;
+    padding: 12px 16px 15px; position: relative;
+  }
+  .streamhead { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .sbadge { background: #0F766E; color: #fff; font-weight: 700; font-size: 14.5px; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+  .stitle { font-size: 13.6px; color: #134E4A; line-height: 1.35; }
+  .stitle b { font-family: Consolas, monospace; }
+  .scmd { margin-left: auto; font-family: Consolas, monospace; font-size: 11.5px; background: #CCFBF1; border: 1px solid #5EEAD4; color: #0F3D3A; padding: 6px 10px; border-radius: 7px; white-space: nowrap; }
+  .sgrid { display: grid; grid-template-columns: 1fr 1.05fr 1.32fr 1.38fr 1.08fr; gap: 24px; }
+  .sbox { position: relative; background: #fff; border: 1px solid #99D5CD; border-left: 4px solid #0F766E; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.38; }
+  .sbox b.st { display: block; color: #0F4C47; font-size: 13.2px; margin-bottom: 2px; }
+  .sbox:not(:last-child)::after {
+    content: ""; position: absolute; right: -18px; top: 50%; margin-top: -7px;
+    border-left: 11px solid #0F766E; border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+  }
+  .note { font-size: 11.8px; color: #134E4A; margin-top: 8px; }
+  .note b { font-family: Consolas, monospace; }
+
+  footer { margin-top: 14px; display: flex; justify-content: space-between; gap: 16px; font-size: 12px; color: #475569; line-height: 1.45; }
+  footer .fr { text-align: right; font-family: Consolas, monospace; font-size: 11.2px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .lg { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Alur End-to-End ETL / ELT — Pipeline Cuaca UAS Big Data</h1>
+    <div class="sub">Sumber 1: US Weather Events CSV (2021–2022) &nbsp;•&nbsp; Sumber 2: NWS API live alerts &nbsp;•&nbsp; Warehouse: Supabase PostgreSQL (schema <b>dw</b>) &nbsp;•&nbsp; Visualisasi: Metabase + Tailscale Funnel</div>
+  </div>
+  <div class="badge">Server <b>192.168.1.21</b> — Docker Compose
+    <span>batch: etl_pipeline.py &nbsp;|&nbsp; streaming: nws_stream.py</span>
+  </div>
+</header>
+
+<div class="flow">
+
+  <!-- ================= 1. SUMBER ================= -->
+  <div class="col c1">
+    <div class="phead">1 · SUMBER &amp; PERSIAPAN <span class="ptool">prepare_sources.py — dijalankan sekali</span></div>
+    <div class="pbody">
+      <div class="box">
+        <b class="bt">Dataset asli (Kaggle)</b>
+        US Weather Events 2016–2022<br>
+        <b>1.048.575 baris</b> · CSV 117 MB · 24 kolom
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Scoping 2021–2022</b>
+        Filter <span class="tag">StartTime(UTC)</span> tahun 2021–2022 → <b>284.793 baris</b> (hemat kuota Supabase free tier; tetap di atas syarat 200.000 baris)
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Injeksi data sintetis (seed 42)</b>
+        <ul>
+          <li><b>2,0%</b> exact duplicate</li>
+          <li><b>0,5%</b> key duplicate (EventId sama, teks beda format)</li>
+          <li><b>1,0%</b> Precipitation(in) dikosongkan</li>
+          <li><b>0,5%</b> Severity dikosongkan</li>
+          <li><b>1,0%</b> Type huruf kecil / berspasi</li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="out">data/sources/weather_events_2021_2022.csv
++ synthetic_report.json</div>
+      <div class="spacer"></div>
+      <div class="srcbox">
+        <b>Sumber 2 — NWS API (live, JSON)</b>
+        <span class="mono">api.weather.gov/alerts/active</span><br>
+        parameter <span class="tag">status=actual</span> <span class="tag">message_type=alert,update</span><br>
+        GeoJSON <span class="mono">features[].properties</span> — peringatan cuaca aktif
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. EXTRACT ================= -->
+  <div class="col c2">
+    <div class="phead">2 · EXTRACT <span class="ptool">etl_pipeline.py · extract()</span></div>
+    <div class="pbody">
+      <div class="subhead">Sumber 1 — CSV</div>
+      <div class="box">
+        <b class="bt">extract_etl_source1()</b>
+        Baca apa adanya (<span class="mono">dtype=str</span>, tanpa cleaning) → salin file mentah ke
+        <span class="mono">data_lake/raw/etl/&lt;run_id&gt;/source1_weather_events.csv</span>
+      </div>
+      <div class="down">▼</div>
+      <div class="subhead">Sumber 2 — NWS API</div>
+      <div class="box">
+        <b class="bt">extract_etl_source2()</b>
+        GET NWS <span class="mono">alerts/active</span> • retry 4× (backoff 2ⁿ dtk) → simpan respons mentah ke
+        <span class="mono">data_lake/raw/etl/&lt;run_id&gt;/source2_nws_alerts.json</span> → <span class="mono">pd.json_normalize(features)</span>
+      </div>
+      <div class="down">▼</div>
+      <div class="box soft">
+        <b class="bt">Logging ekstraksi</b>
+        <span class="mono">logs/extract_log.csv</span> — sumber, jumlah baris/kolom, ukuran (bytes, MB), waktu, path file mentah
+      </div>
+      <div class="spacer"></div>
+      <div class="out">Data lake (raw copy):
+data_lake/raw/etl/&lt;run_id&gt;/
+  ├─ source1_weather_events.csv
+  └─ source2_nws_alerts.json</div>
+    </div>
+  </div>
+
+  <!-- ================= 3. TRANSFORM A ================= -->
+  <div class="col c3">
+    <div class="phead">3 · TRANSFORM: CLEAN &amp; ENCODE <span class="ptool">pandas · clean_source1, handle_outliers, normalize_encode, transform_source2</span></div>
+    <div class="pbody">
+      <div class="box">
+        <b class="bt">Clean Source 1 — clean_source1()</b>
+        <ul>
+          <li>Rename semua kolom → <b>snake_case</b></li>
+          <li><b>Hapus duplikat</b>: exact duplicate, lalu duplikat <span class="tag">event_id</span> — simpan versi paling bersih (skor anomali spasi/kapital)</li>
+          <li><b>Standardisasi teks</b>: Type → Title Case, Severity <span class="tag">UNK → Unknown</span>, State → uppercase</li>
+          <li><b>Waktu &amp; tipe</b>: parse <span class="tag">%m/%d/%y %H:%M</span> → UTC; numerik; buang baris tanpa event_id / type / start_time; perbaiki <span class="tag">end &lt; start</span></li>
+          <li><b>Missing value</b>: Precipitation → <b>median per Type</b>; Severity → <b>modus per Type</b>; City → county → <span class="tag">"Unknown"</span>; ZIP → <span class="tag">"Unknown"</span> · flag <span class="tag">precip_imputed</span> <span class="tag">severity_imputed</span></li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Outlier &amp; Encoding — handle_outliers(), normalize_encode()</b>
+        <ul>
+          <li><b>Durasi (IQR)</b>: di luar [Q1 − 1,5·IQR, Q3 + 1,5·IQR] → flag + <b>capping</b> (<span class="tag">duration_hours_capped</span>)</li>
+          <li><b>Presipitasi</b>: Z-score &gt; 3 pada <span class="tag">log1p</span> → flag + <b>capping</b> (<span class="tag">precipitation_capped</span>)</li>
+          <li><b>Min–max normalization [0,1]</b> → <span class="tag">duration_norm</span>, <span class="tag">precipitation_norm</span></li>
+          <li><b>Ordinal encoding</b> severity_level 0–4 (Unknown/Other=0, Light=1 … Severe/Extreme=4)</li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Transform Source 2 (NWS) — transform_source2()</b>
+        <ul>
+          <li>Ambil <span class="tag">properties.*</span>: alert_id, event_type, severity, onset/ends/sent, urgency, certainty, area_desc, UGC</li>
+          <li><b>alert_id unik</b>; parse ISO8601 → UTC; <span class="tag">ends &lt; onset → NaT</span>; default <span class="tag">"Unknown"</span></li>
+          <li><span class="tag">state_code</span> dari kode UGC; <span class="tag">duration_hours</span>; <span class="tag">is_active</span> (onset ≤ snapshot ≤ ends/∞)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 4. TRANSFORM B ================= -->
+  <div class="col c3b">
+    <div class="phead">4 · TRANSFORM: ENRICH &amp; VALIDATE <span class="ptool">pandas · enrich_features, build_star_schema, validate</span></div>
+    <div class="pbody">
+      <div class="box">
+        <b class="bt">Feature Engineering + Join — enrich_features()</b>
+        <ul>
+          <li>Waktu lokal per zona waktu stasiun → <span class="tag">start_time_local</span>, <span class="tag">start_hour_local</span>, <span class="tag">is_rush_hour</span> (07–09, 16–19)</li>
+          <li><span class="tag">precip_rate_in_per_hour</span>, <span class="tag">events_same_location_month</span>, <span class="tag">hours_since_prev_event_location</span></li>
+          <li><b>LEFT JOIN</b> agregat NWS per state → <span class="tag">state_nws_active_alerts</span></li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Build Star Schema — build_star_schema()</b>
+        <ul>
+          <li><b>5 dimensi</b>: dim_date, dim_state, dim_location, dim_event_type, dim_severity</li>
+          <li><b>2 fakta</b>: fact_weather_event (1 baris = 1 event), fact_nws_alert (1 baris = 1 alert)</li>
+          <li>Surrogate key tiap dimensi; natural key (<span class="tag">event_id</span>, <span class="tag">alert_id</span>, <span class="tag">state_code</span>, <span class="tag">airport_code</span>) tetap unik</li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Validasi — validate() &amp; validate_raw()</b>
+        <b>6 aturan</b> (vs data mentah untuk menunjukkan masalah yang diperbaiki):
+        <ul>
+          <li><b>uniqueness</b> — event_id, alert_id &amp; natural key dimensi unik</li>
+          <li><b>null</b> — kolom wajib fakta &amp; dim_location tanpa NULL</li>
+          <li><b>range</b> — koordinat valid, normalisasi [0,1], durasi/presipitasi ≥ 0, jam 0–23</li>
+          <li><b>datatype</b> — tipe kolom fakta sesuai skema</li>
+          <li><b>referential integrity</b> — semua FK ada di tabel dimensi</li>
+          <li><b>distribusi</b> — proporsi tipe bergeser &lt; 0,5 poin %, outlier &lt; 15%</li>
+        </ul>
+        Gagal → <b>PipelineError</b> (pipeline berhenti) · hasil → <span class="mono">logs/transform_log.json</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="out">7 tabel hasil transform → data/warehouse_etl/*.csv:
+dim_date · dim_state · dim_location · dim_event_type · dim_severity
+fact_weather_event (284.793 baris) · fact_nws_alert (live)</div>
+    </div>
+  </div>
+
+  <!-- ================= 5. LOAD ================= -->
+  <div class="col c4">
+    <div class="phead">5 · LOAD <span class="ptool">load() · sql/dw_schema.sql</span></div>
+    <div class="pbody">
+      <div class="box">
+        <b class="bt">Koneksi warehouse</b>
+        psycopg2 → Supabase PostgreSQL (<span class="tag">sslmode=require</span>) → jalankan DDL
+        <span class="mono">sql/dw_schema.sql</span> (schema <b>dw</b>, tabel, index, view)
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Full refresh — satu transaksi</b>
+        <b>TRUNCATE</b> <span class="mono">dw.*</span> (fact → dimensi), lalu <b>COPY FROM STDIN</b> (buffer CSV) berurutan:
+        <ul>
+          <li>dim_date → dim_state → dim_location → dim_event_type → dim_severity</li>
+          <li>fact_weather_event → fact_nws_alert</li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Commit / rollback + verifikasi</b>
+        Gagal di titik mana pun → <b>ROLLBACK total</b> (atomik). Setelah commit: <span class="mono">SELECT count(*)</span> tiap tabel dibandingkan dengan jumlah baris hasil transform.
+      </div>
+      <div class="down">▼</div>
+      <div class="box soft">
+        <b class="bt">Load log</b>
+        <span class="mono">dw.etl_load_log</span> (step = load / verify / query, status SUCCESS/FAILED, durasi) + <span class="mono">logs/load_log.csv</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="out">Log &amp; ringkasan run:
+logs/etl_&lt;run_id&gt;.log
+logs/etl_summary_&lt;run_id&gt;.json</div>
+    </div>
+  </div>
+
+  <!-- ================= 6. WAREHOUSE ================= -->
+  <div class="col c5">
+    <div class="phead">6 · WAREHOUSE <span class="ptool">Supabase PostgreSQL · schema dw</span></div>
+    <div class="pbody">
+      <div class="wbox">
+        <b class="wt">Dimensi (5) — bintang / snowflake</b>
+        <div class="tbl"><span class="tk">dim_date</span><span class="td">kalender, musim, weekend</span></div>
+        <div class="tbl"><span class="tk">dim_state</span><span class="td">region, zona laut, ringkasan NWS</span></div>
+        <div class="tbl"><span class="tk">dim_location</span><span class="td">bandara, kota, koordinat → FK state_key</span></div>
+        <div class="tbl"><span class="tk">dim_event_type</span><span class="td">tipe, grup, origin</span></div>
+        <div class="tbl"><span class="tk">dim_severity</span><span class="td">level ordinal, skala</span></div>
+      </div>
+      <div class="down">▼</div>
+      <div class="wbox factbox">
+        <b class="wt">Fakta (2)</b>
+        <div class="tbl"><span class="tk">fact_weather_event</span><span class="td">284.793 event historis</span></div>
+        <div class="tbl"><span class="tk">fact_nws_alert</span><span class="td">alert NWS live (UPSERT)</span></div>
+        <div style="margin-top:3px;color:#334155;font-size:11.7px;">Durasi, presipitasi, flag outlier &amp; imputasi, fitur turunan (nom, rush hour, rate, frekuensi).</div>
+      </div>
+      <div class="down">▼</div>
+      <div class="wbox">
+        <b class="wt">View gabungan — dw.v_weather_events</b>
+        <span class="mono">UNION ALL</span> fact_weather_event (<b>'historical'</b>) + fact_nws_alert (<b>'nws_streaming'</b>), kolom <span class="tag">source</span> → sumber utama chart dashboard
+      </div>
+      <div class="down">▼</div>
+      <div class="wbox">
+        <b class="wt">Keamanan &amp; audit</b>
+        <span class="mono">REVOKE ALL ON SCHEMA dw FROM anon, authenticated;</span><br>
+        <span class="mono">dw.etl_load_log</span> — audit semua load / verify / query / stream; FK di-index (date, location, type, severity, state)
+      </div>
+      <div class="spacer"></div>
+      <div class="out">PostgreSQL — Supabase (db id 2 di Metabase)
+satu-satunya pintu data untuk dashboard</div>
+    </div>
+  </div>
+
+  <!-- ================= 7. ANALYTICS ================= -->
+  <div class="col c6">
+    <div class="phead">7 · ANALITIK &amp; DASHBOARD <span class="ptool">Metabase + Tailscale Funnel</span></div>
+    <div class="pbody">
+      <div class="box">
+        <b class="bt">Query analitik — run_analytics()</b>
+        <b>10 query</b> di <span class="mono">sql/analytics_queries.sql</span> dieksekusi berurutan → <span class="mono">logs/query_results/q01…q10.csv</span> (baris hasil &amp; waktu tiap query dicatat di <span class="mono">dw.etl_load_log</span>)
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Metabase (Docker)</b>
+        Database id 2 → Supabase schema <b>dw</b>. Dashboard <b>“Weather Monitor – ETL Pipeline (UAS Big Data)”</b> (15 card):
+        <ul>
+          <li>4 KPI: total event, event live NWS, rata-rata durasi, % severe/extreme</li>
+          <li>Tren bulanan historis vs live, top tipe, top state</li>
+          <li>Donut severity, bar per jam lokal, 3 bar analitik, 3 tabel detail</li>
+        </ul>
+      </div>
+      <div class="down">▼</div>
+      <div class="box">
+        <b class="bt">Akses publik tanpa login</b>
+        <b>Tailscale Funnel (HTTPS)</b> →
+        <span class="mono" style="font-size:10.4px;word-break:break-all;">uas-weather.tail490cbb.ts.net/public/dashboard/7fe8f1dd-…ba#theme=night</span><br>
+        dark navy + aksen emas (per-card colors)
+      </div>
+      <div class="down">▼</div>
+      <div class="box soft">
+        <b class="bt">Konsumsi data</b>
+        KPI &amp; chart query langsung ke <span class="mono">dw.v_weather_events</span> / <span class="mono">dw.fact_*</span> / <span class="mono">dw.dim_*</span> — data live ikut bertambah tiap siklus streaming
+      </div>
+      <div class="spacer"></div>
+      <div class="out">docker compose (server 192.168.1.21):
+prepare │ etl │ nws_stream │ metabase
++ tailscale funnel → :3000</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= STREAMING LANE ================= -->
+<div class="stream">
+  <div class="streamhead">
+    <div class="sbadge">STREAMING 24/7</div>
+    <div class="stitle"><b>nws_stream.py</b> — Docker service <b>nws_stream</b> (restart: unless-stopped) &nbsp;•&nbsp; loop tiap <b>INTERVAL_SECONDS = 300 dtk</b> &nbsp;•&nbsp; satu siklus gagal tidak menghentikan worker (dicatat FAILED di etl_load_log)</div>
+    <div class="scmd">docker compose up -d nws_stream</div>
+  </div>
+  <div class="sgrid">
+    <div class="sbox">
+      <b class="st">EXTRACT — fetch()</b>
+      GET NWS <span class="mono">alerts/active</span> (retry 4×, backoff 2ⁿ) → snapshot mentah <span class="mono">data_lake/raw/stream/nws_&lt;UTC&gt;.json</span> (disimpan <b>24 snapshot</b> terakhir)
+    </div>
+    <div class="sbox">
+      <b class="st">TRANSFORM — transform_source2()</b>
+      Fungsi yang <b>sama dengan batch</b>: alert_id unik, ISO8601 → UTC, severity default “Unknown”, state_code dari UGC, duration_hours, is_active
+    </div>
+    <div class="sbox">
+      <b class="st">LOAD — ensure_dims() + UPSERT</b>
+      Transaksi + <span class="mono">pg_advisory_xact_lock('dw_nws_stream')</span> → tambah nilai baru di <span class="mono">dim_date, dim_state, dim_event_type, dim_severity</span> → <b>UPSERT</b> <span class="mono">dw.fact_nws_alert ON CONFLICT (alert_id) DO UPDATE</span>
+    </div>
+    <div class="sbox">
+      <b class="st">MAINTENANCE + LOG</b>
+      Alert yang hilang dari feed / lewat <span class="mono">ends_utc</span> → <span class="mono">is_active = false</span>; update <span class="mono">dim_state</span> (nws_total_alerts, nws_active_alerts, nws_severe_alerts, nws_snapshot_at); catat <span class="mono">dw.etl_load_log</span> step <b>'stream'</b>
+    </div>
+    <div class="sbox">
+      <b class="st">DASHBOARD LIVE</b>
+      KPI “Event live NWS”, tren “Live NWS”, Alert NWS per severity, ringkasan NWS per state → query ke <span class="mono">dw.v_weather_events</span> &amp; <span class="mono">dw.fact_nws_alert</span>
+    </div>
+  </div>
+  <div class="note">↥ Hasil akhir streaming: <b>dw.fact_nws_alert</b> (PK <b>alert_id</b>) + ringkasan di <b>dw.dim_state</b> — warehouse yang sama dengan hasil batch ETL, digabung lewat view <b>dw.v_weather_events</b>.</div>
+</div>
+
+<footer>
+  <div class="legend">
+    <span class="lg"><span class="sw" style="background:#2F855A"></span>Persiapan sumber</span>
+    <span class="lg"><span class="sw" style="background:#2B6CB0"></span>Extract</span>
+    <span class="lg"><span class="sw" style="background:#B7791F"></span>Transform</span>
+    <span class="lg"><span class="sw" style="background:#6B46C1"></span>Load</span>
+    <span class="lg"><span class="sw" style="background:#1E3A8A"></span>Warehouse</span>
+    <span class="lg"><span class="sw" style="background:#9C6638"></span>Analitik &amp; dashboard</span>
+    <span class="lg"><span class="sw" style="background:#0F766E"></span>Streaming</span>
+  </div>
+  <div class="fr">Batch manual: docker compose run --rm prepare | etl<br>Artefak: logs/ · data_lake/raw/{etl,stream}/ · data/warehouse_etl/ · dw.etl_load_log</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+2026-12-08 00:55:29 | INFO    | ========== ETL Pipeline dimulai (run 20261208T005529Z) ==========
+2026-12-08 00:55:29 | INFO    | Proses Extract sumber 1 (CSV) dimulai
+2026-12-08 00:55:30 | INFO    | [EXTRACT] source1_weather_events_csv: 291,911 baris x 14 kolom, 32.36 MB, 1.23 dtk -> data_lake/raw/etl/20261208T005529Z/source1_weather_events.csv
+2026-12-08 00:55:30 | INFO    | Proses Extract sumber 1 (CSV) berhasil (1.2 dtk)
+2026-12-08 00:55:30 | INFO    | Proses Extract sumber 2 (NWS API) dimulai
+2026-12-08 00:55:31 | INFO    | [EXTRACT] source2_nws_alerts_api: 586 baris x 47 kolom, 2.49 MB, 0.63 dtk -> data_lake/raw/etl/20261208T005529Z/source2_nws_alerts.json
+2026-12-08 00:55:31 | INFO    | Proses Extract sumber 2 (NWS API) berhasil (0.6 dtk)
+2026-12-08 00:55:31 | INFO    | Proses Transform dimulai
+2026-12-08 00:55:32 | INFO    | [TRANSFORM] validasi sebelum perbaikan: 4 aturan gagal
+2026-12-08 00:55:32 | INFO    | [TRANSFORM] rename_snake_case {"kolom": ["event_id", "type", "severity", "start_time_utc", "end_time_utc", "precipitation_in", "time_zone", "airport_code", "location_lat", "location_lng", "city", "county", "state", "zip_code"]}
+2026-12-08 00:55:33 | INFO    | [TRANSFORM] hapus_duplikat {"baris_awal": 291911, "duplikat_persis": 5695, "duplikat_kunci": 1423, "baris_akhir": 284793, "aturan": "drop_duplicates() lalu event_id unik; simpan versi dengan format paling bersih"}
+2026-12-08 00:55:34 | INFO    | [TRANSFORM] standardisasi_teks {"nilai_type": ["Cold", "Fog", "Hail", "Precipitation", "Rain", "Snow", "Storm"], "nilai_severity": ["Heavy", "Light", "Moderate", "Other", "Severe", "Unknown"]}
+2026-12-08 00:55:36 | INFO    | [TRANSFORM] konversi_tipe_waktu {"format_waktu": "M/D/YY H:MM (UTC) -> datetime64[ns, UTC]", "waktu_tidak_valid_dibuang": 0, "end_lebih_awal_diperbaiki": 0}
+2026-12-08 00:55:37 | INFO    | [TRANSFORM] missing_value {"sebelum": {"precipitation_in": 2847, "severity": 1423, "city": 1576, "zip_code": 2725}, "strategi": {"precipitation_in": "median per tipe (numerik, distribusi miring)", "severity": "modus per tipe (kategorikal)", "city": "isi dari county lalu 'Unknown'", "zip_code": "'Unknown' (kategorikal, tidak bisa ditebak)"}, "sesudah": {"precipitation_in": 0, "severity": 0, "city": 0, "zip_code": 0}}
+2026-12-08 00:55:37 | INFO    | [TRANSFORM] outlier {"durasi": {"metode": "IQR", "q1": 0.333, "q3": 1.283, "batas_bawah": 0.0, "batas_atas": 2.708, "jumlah_outlier": 30246, "tindakan": "capping (winsorize)"}, "presipitasi": {"metode": "Z-score > 3 pada log1p(presipitasi)", "batas_atas_in": 0.683, "jumlah_outlier": 6079, "tindakan": "capping"}}
+2026-12-08 00:55:37 | INFO    | [TRANSFORM] normalisasi_encoding {"normalisasi": "min-max [0,1]: duration_hours_capped, precipitation_capped", "encoding": {"severity": "ordinal (Unknown/Other=0, Light=1, Moderate=2, Heavy=3, Severe=4)", "event_type": "label encoding -> event_type_key (dim_event_type)", "state/lokasi": "surrogate key -> dim_state / dim_location"}}
+2026-12-08 00:55:37 | ERROR   | Proses Transform GAGAL: ValueError: 2

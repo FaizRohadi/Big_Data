@@ -1,0 +1,43 @@
+2026-12-08 02:09:33 | INFO    | ========== ETL Pipeline dimulai (run 20261208T020933Z) ==========
+2026-12-08 02:09:33 | INFO    | Proses Extract sumber 1 (CSV) dimulai
+2026-12-08 02:09:34 | INFO    | [EXTRACT] source1_weather_events_csv: 291,911 baris x 14 kolom, 32.36 MB, 1.30 dtk -> data_lake/raw/etl/20261208T020933Z/source1_weather_events.csv
+2026-12-08 02:09:34 | INFO    | Proses Extract sumber 1 (CSV) berhasil (1.3 dtk)
+2026-12-08 02:09:34 | INFO    | Proses Extract sumber 2 (NWS API) dimulai
+2026-12-08 02:09:35 | INFO    | [EXTRACT] source2_nws_alerts_api: 442 baris x 46 kolom, 1.95 MB, 0.59 dtk -> data_lake/raw/etl/20261208T020933Z/source2_nws_alerts.json
+2026-12-08 02:09:35 | INFO    | Proses Extract sumber 2 (NWS API) berhasil (0.6 dtk)
+2026-12-08 02:09:35 | INFO    | Proses Transform dimulai
+2026-12-08 02:09:36 | INFO    | [TRANSFORM] validasi sebelum perbaikan: 4 aturan gagal
+2026-12-08 02:09:36 | INFO    | [TRANSFORM] rename_snake_case {"kolom": ["event_id", "type", "severity", "start_time_utc", "end_time_utc", "precipitation_in", "time_zone", "airport_code", "location_lat", "location_lng", "city", "county", "state", "zip_code"]}
+2026-12-08 02:09:37 | INFO    | [TRANSFORM] hapus_duplikat {"baris_awal": 291911, "duplikat_persis": 5695, "duplikat_kunci": 1423, "baris_akhir": 284793, "aturan": "drop_duplicates() lalu event_id unik; simpan versi dengan format paling bersih"}
+2026-12-08 02:09:38 | INFO    | [TRANSFORM] standardisasi_teks {"nilai_type": ["Cold", "Fog", "Hail", "Precipitation", "Rain", "Snow", "Storm"], "nilai_severity": ["Heavy", "Light", "Moderate", "Other", "Severe", "Unknown"]}
+2026-12-08 02:09:41 | INFO    | [TRANSFORM] konversi_tipe_waktu {"format_waktu": "M/D/YY H:MM (UTC) -> datetime64[ns, UTC]", "waktu_tidak_valid_dibuang": 0, "end_lebih_awal_diperbaiki": 0}
+2026-12-08 02:09:41 | INFO    | [TRANSFORM] missing_value {"sebelum": {"precipitation_in": 2847, "severity": 1423, "city": 1576, "zip_code": 2725}, "strategi": {"precipitation_in": "median per tipe (numerik, distribusi miring)", "severity": "modus per tipe (kategorikal)", "city": "isi dari county lalu 'Unknown'", "zip_code": "'Unknown' (kategorikal, tidak bisa ditebak)"}, "sesudah": {"precipitation_in": 0, "severity": 0, "city": 0, "zip_code": 0}}
+2026-12-08 02:09:41 | INFO    | [TRANSFORM] outlier {"durasi": {"metode": "IQR", "q1": 0.333, "q3": 1.283, "batas_bawah": 0.0, "batas_atas": 2.708, "jumlah_outlier": 30246, "tindakan": "capping (winsorize)"}, "presipitasi": {"metode": "Z-score > 3 pada log1p(presipitasi)", "batas_atas_in": 0.683, "jumlah_outlier": 6079, "tindakan": "capping"}}
+2026-12-08 02:09:41 | INFO    | [TRANSFORM] normalisasi_encoding {"normalisasi": "min-max [0,1]: duration_hours_capped, precipitation_capped", "encoding": {"severity": "ordinal (Unknown/Other=0, Light=1, Moderate=2, Heavy=3, Severe=4)", "event_type": "label encoding -> event_type_key (dim_event_type)", "state/lokasi": "surrogate key -> dim_state / dim_location"}}
+2026-12-08 02:09:41 | INFO    | [TRANSFORM] transform_nws {"baris_awal": 442, "baris_akhir": 442, "aturan": "kolom wajib terisi, alert_id unik, waktu ISO -> UTC, state dari kode zona UGC"}
+2026-12-08 02:09:41 | INFO    | [TRANSFORM] feature_engineering_join {"fitur_baru": ["duration_hours", "start_time_local", "start_hour_local", "is_rush_hour", "precip_rate_in_per_hour", "events_same_location_month", "hours_since_prev_event_location", "state_nws_active_alerts (join sumber 2)", "is_weekend & season (dim_date)", "region (dim_state)"], "join": "LEFT JOIN historis x agregat NWS per state", "state_dengan_alert": 35}
+2026-12-08 02:09:44 | INFO    | [TRANSFORM] validasi sesudah perbaikan: 11/11 aturan berhasil
+2026-12-08 02:09:44 | INFO    | Proses Transform berhasil (9.0 dtk)
+2026-12-08 02:09:54 | INFO    | Proses Load dimulai
+2026-12-08 02:09:55 | INFO    | [LOAD] koneksi ke Supabase OK, schema dw siap
+2026-12-08 02:09:56 | INFO    | [LOAD] dw.dim_date: 2,174 baris (0.5 dtk)
+2026-12-08 02:09:56 | INFO    | [LOAD] dw.dim_state: 61 baris (0.3 dtk)
+2026-12-08 02:09:56 | INFO    | [LOAD] dw.dim_location: 249 baris (0.3 dtk)
+2026-12-08 02:09:56 | INFO    | [LOAD] dw.dim_event_type: 32 baris (0.3 dtk)
+2026-12-08 02:09:57 | INFO    | [LOAD] dw.dim_severity: 7 baris (0.3 dtk)
+2026-12-08 02:10:32 | INFO    | [LOAD] dw.fact_weather_event: 284,793 baris (35.2 dtk)
+2026-12-08 02:10:32 | INFO    | [LOAD] dw.fact_nws_alert: 442 baris (0.4 dtk)
+2026-12-08 02:10:34 | INFO    | Proses Load berhasil (40.3 dtk)
+2026-12-08 02:10:34 | INFO    | Proses Query analitik dimulai
+2026-12-08 02:10:35 | INFO    | [QUERY] q01_ringkasan_per_tipe: 7 baris (0.44 dtk)
+2026-12-08 02:10:36 | INFO    | [QUERY] q02_tren_bulanan: 158 baris (0.43 dtk)
+2026-12-08 02:10:36 | INFO    | [QUERY] q03_top_state_parah: 10 baris (0.42 dtk)
+2026-12-08 02:10:37 | INFO    | [QUERY] q04_distribusi_jam_lokal: 24 baris (0.32 dtk)
+2026-12-08 02:10:37 | INFO    | [QUERY] q05_hari_kerja_vs_akhir_pekan: 2 baris (0.32 dtk)
+2026-12-08 02:10:37 | INFO    | [QUERY] q06_musim_x_tipe: 28 baris (0.35 dtk)
+2026-12-08 02:10:38 | INFO    | [QUERY] q07_severity_per_region: 24 baris (0.41 dtk)
+2026-12-08 02:10:38 | INFO    | [QUERY] q08_ringkasan_outlier_imputasi: 1 baris (0.24 dtk)
+2026-12-08 02:10:38 | INFO    | [QUERY] q09_bandara_teraktif_dan_alert_nws: 10 baris (0.49 dtk)
+2026-12-08 02:10:38 | INFO    | [QUERY] q10_alert_nws_live: 3 baris (0.18 dtk)
+2026-12-08 02:10:39 | INFO    | Proses Query analitik berhasil (4.5 dtk)
+2026-12-08 02:10:39 | INFO    | ========== ETL Pipeline selesai (65.6 dtk) ==========

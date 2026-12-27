@@ -1,0 +1,9 @@
+pandas>=2.2,<3
+numpy
+requests
+psycopg2-binary
+matplotlib
+nbconvert
+nbclient
+ipykernel
+jupyterlab

@@ -1,0 +1,8 @@
+event_type,jumlah_event,rata_durasi_jam,rata_presipitasi_in
+Rain,146834,0.93,0.087
+Fog,77229,0.93,0.000
+Snow,44107,1.13,0.027
+Precipitation,6956,0.52,0.474
+Cold,6382,1.38,0.000
+Storm,3252,0.79,0.000
+Hail,33,0.62,0.000
